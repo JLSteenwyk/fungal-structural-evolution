@@ -3,9 +3,31 @@
 import json
 from pathlib import Path
 import subprocess
+import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def host_memory(meminfo_path=Path('/proc/meminfo')):
+    """Return Linux RAM/swap capacity and headroom from MemAvailable."""
+    fields = {}
+    for line in meminfo_path.read_text().splitlines():
+        key, value = line.split(':', 1)
+        fields[key] = int(value.split()[0]) * 1024
+    required = ('MemTotal', 'MemAvailable', 'SwapTotal', 'SwapFree')
+    if any(key not in fields for key in required):
+        raise ValueError('incomplete meminfo')
+    return {
+        'ram_total_bytes': fields['MemTotal'],
+        'ram_available_bytes': fields['MemAvailable'],
+        'ram_available_fraction': fields['MemAvailable'] / fields['MemTotal'],
+        'swap_total_bytes': fields['SwapTotal'],
+        'swap_free_bytes': fields['SwapFree'],
+        'swap_used_bytes': fields['SwapTotal'] - fields['SwapFree'],
+        'scope': ('Host-level Linux memory observation, including processes outside Slurm. '
+                  'It is not a reservation or an OOM prediction.'),
+    }
 
 
 def unit(name):
@@ -53,6 +75,12 @@ def self_test():
     assert 'linear_queue_projection_advisory' not in recovery_with_projection({
         'counts': {'attempted': 0}, 'expected_models': 100, 'elapsed_seconds': 25,
     })
+    with tempfile.TemporaryDirectory() as temporary:
+        meminfo = Path(temporary) / 'meminfo'
+        meminfo.write_text('MemTotal:       100 kB\nMemAvailable: 25 kB\nSwapTotal: 10 kB\nSwapFree: 4 kB\n')
+        observed = host_memory(meminfo)
+        assert observed['ram_available_fraction'] == .25
+        assert observed['swap_used_bytes'] == 6 * 1024
 
 
 def main():
@@ -73,6 +101,7 @@ def main():
         pmsf=dict(completed_receipts=pmsf_completed, expected_fits=16),
         repeatmodeler=repeat,
         scheduler=dict(returncode=scheduler.returncode, message=(scheduler.stdout + scheduler.stderr).strip()),
+        host_memory=host_memory(),
         services=[unit(name) for name in (
             'fungal-full-atlas-missing-pae-recovery-20261021-v1.service',
             'fungal-full-atlas-missing-pae-recovery-readback-20261021-v1.service',
@@ -81,6 +110,7 @@ def main():
             'fungal-full-atlas-pae-recovery-lineage-20261021-v2.service',
             'fungal-repeatmodeler-recovery-submit-20261021-v1.service',
             'fungal-repeatmodeler-recovery-audit-20261021-v1.service',
+            'fungal-repeatmodeler-recovery-audit-20261201-v4.service',
             'fungal-species-taxon-pmsf-resume-20261021-v1.service',
             'fungal-species-taxon-pmsf-resume-collection-20261021-v1.service',
             'fungal-species-taxon-pmsf-resume-collection-closure-20261021-v1.service')],
