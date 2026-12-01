@@ -1,0 +1,24 @@
+{
+  "unit": "fungal-repeatmodeler-recovery-audit-20261201-v4.service",
+  "pid": 1355309,
+  "invocation_id": "5687e7c985c140d5952321bfa9dc721a",
+  "cmdline": [
+    "/home/bizon/anaconda3/bin/python",
+    "scripts/audit_repeatmodeler_recovery_after_scheduler_v2.py",
+    "--plan",
+    "metadata/repeatmodeler_recovery_terminal_audit_wait_plan_20261201_v4.json"
+  ],
+  "plan": "metadata/repeatmodeler_recovery_terminal_audit_wait_plan_20261201_v4.json",
+  "plan_sha256": null,
+  "pins": {
+    "scripts/audit_repeatmodeler_recovery_after_scheduler_v2.py": "d913e04105851c3c3ce682c7cb935cf31fafc09ab05b08584746ce56ab029105",
+    "scripts/audit_repeatmodeler_full_panel_v2.py": "39a070c30e408d25ce0ba69f7256b737c5e394ba69e9c47ad397ac62e4a51afa",
+    "scripts/run_repeatmodeler_taxon_v1.py": "a6119c80de9d76541b76424acad29b4d82e51d9de9f5354a40ab2fffec74b3a8",
+    "config/repeatmodeler-full-panel-20261006-v1.json": "adaf30d13a82ceb63813404dee117a67ac1266d399f81ba64faf81b728199ebe",
+    "metadata/repeatmodeler_recovery_tasks_20261021_v1.tsv": "ada66065434acd3d59af6089234a77943d614b01ae383d74279d4a378afd8d3e",
+    "workflows/slurm/repeatmodeler_recovery_20261021_v1.sbatch": "951d22d104e430538062aa56e920defcfce97f68c1b32374161372b9c09b232e",
+    "metadata/repeatmodeler_recovery_submission_20261021_v1.json": "07400edbeb8974e9d569976636dc0a16402e4cf93d42419bcac16617845f7ab0"
+  },
+  "scientific_eligibility": false,
+  "scope": "Wait for the already-submitted RepeatModeler recovery array to reach terminal accounting, then create the fresh v2 full-panel audit that distinguishes classified libraries from explicit no-family outcomes."
+}
