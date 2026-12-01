@@ -44,6 +44,29 @@ def fasta_census(path: Path) -> tuple[int, int]:
     return records, bases
 
 
+def materialize_source_fasta(source: Path, fasta: Path, expected_records: int,
+                             expected_bases: int) -> tuple[int, int]:
+    """Materialize a verified source atomically, replacing an interrupted copy."""
+    if fasta.exists():
+        records, bases = fasta_census(fasta)
+        if records == expected_records and bases == expected_bases:
+            return records, bases
+        fasta.unlink()
+    partial = fasta.with_suffix(".fasta.tmp")
+    partial.unlink(missing_ok=True)
+    with source.open("rb") as probe:
+        is_gzip = probe.read(2) == b"\x1f\x8b"
+    opener = gzip.open if is_gzip else open
+    with opener(source, "rb") as source_handle, partial.open("wb") as output_handle:
+        shutil.copyfileobj(source_handle, output_handle, length=1024 * 1024)
+    os.replace(partial, fasta)
+    records, bases = fasta_census(fasta)
+    if records != expected_records or bases != expected_bases:
+        fasta.unlink(missing_ok=True)
+        raise ValueError("materialized FASTA census mismatch")
+    return records, bases
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
@@ -83,16 +106,15 @@ def main() -> None:
                 and library.is_file() and digest(library) == prior.get("classified_library_sha256")):
             print(f"already completed {row['taxon_id']}")
             return
+        if prior.get("status") == "completed_no_families" and prior.get("source_sha256") == row["sha256"]:
+            print(f"already completed {row['taxon_id']} (no repeat families identified)")
+            return
         raise RuntimeError(f"conflicting completed receipt for {row['taxon_id']}")
 
     log = work / "run.log"
     fasta = work / "source.fasta"
-    if not fasta.exists():
-        with gzip.open(source, "rb") as source_handle, fasta.open("wb") as output_handle:
-            shutil.copyfileobj(source_handle, output_handle, length=1024 * 1024)
-    records, bases = fasta_census(fasta)
-    if records != int(row["fasta_records"]) or bases != int(row["fasta_bases"]):
-        raise ValueError(f"decompressed FASTA census mismatch for {row['taxon_id']}")
+    records, bases = materialize_source_fasta(
+        source, fasta, int(row["fasta_records"]), int(row["fasta_bases"]))
 
     database = "repeatmodeler_db"
     if not any(work.glob(database + ".*")):
@@ -127,25 +149,8 @@ def main() -> None:
         command = [str(repeatmodeler), "-database", database, "-threads", threads, "-srand", seed, "-famdb_dir", str(famdb_dir)]
     if command:
         run(command, work, log)
-    candidates = sorted(work.glob("RM_*/consensi.fa.classified"))
-    if not candidates:
-        raw_candidates = sorted(work.glob("RM_*/consensi.fa"))
-        if len(raw_candidates) != 1:
-            raise RuntimeError(f"missing completed raw consensus for {row['taxon_id']}")
-        classify = [str(repeatclassifier), "-consensi", str(raw_candidates[0]), "-threads", threads, "-famdb_dir", str(famdb_dir)]
-        classifier_env = dict(os.environ, FAMDB_DIR=str(famdb_dir))
-        with log.open("a") as log_handle:
-            log_handle.write("$ " + " ".join(classify) + "\n")
-            log_handle.flush()
-            subprocess.run(classify, cwd=work, stdout=log_handle, stderr=subprocess.STDOUT, check=True, env=classifier_env)
-        candidates = sorted(work.glob("RM_*/consensi.fa.classified"))
-    if len(candidates) != 1 or candidates[0].stat().st_size == 0:
-        raise RuntimeError(f"missing classified library for {row['taxon_id']}")
-    library = candidates[0].resolve()
     payload = {
         "schema_version": 1,
-        "status": "completed",
-        "completed_utc": datetime.now(timezone.utc).isoformat(),
         "taxon_id": row["taxon_id"],
         "species_name": row["species_name"],
         "assembly_accession": row["assembly_accession"],
@@ -157,11 +162,46 @@ def main() -> None:
         "engine": config["repeatmodeler"]["engine"],
         "threads": int(threads),
         "seed": int(seed),
+    }
+    candidates = sorted(work.glob("RM_*/consensi.fa.classified"))
+    if not candidates:
+        raw_candidates = sorted(work.glob("RM_*/consensi.fa"))
+        if len(raw_candidates) != 1:
+            raise RuntimeError(f"missing completed raw consensus for {row['taxon_id']}")
+        raw = raw_candidates[0]
+        rmod_log = raw.parent / "rmod.log"
+        run_text = (rmod_log.read_text(errors="replace") if rmod_log.is_file() else "") + log.read_text(errors="replace")
+        if raw.stat().st_size == 0 and "Program Time:" in run_text and "No families identified" in run_text:
+            # RepeatModeler completed but found no families; RepeatClassifier rejects an empty
+            # consensus file. Record the outcome explicitly instead of failing on every retry.
+            payload.update({
+                "status": "completed_no_families",
+                "completed_utc": datetime.now(timezone.utc).isoformat(),
+                "raw_consensus": str(raw.resolve()),
+                "classified_library": None,
+                "scope": "RepeatModeler completed without identifying any repeat families. No library exists; downstream stages must decide explicitly whether to include or exclude this taxon.",
+            })
+            atomic_json(receipt, payload)
+            print(f"completed {row['taxon_id']} (no repeat families identified)")
+            return
+        classify = [str(repeatclassifier), "-consensi", str(raw_candidates[0]), "-threads", threads, "-famdb_dir", str(famdb_dir)]
+        classifier_env = dict(os.environ, FAMDB_DIR=str(famdb_dir))
+        with log.open("a") as log_handle:
+            log_handle.write("$ " + " ".join(classify) + "\n")
+            log_handle.flush()
+            subprocess.run(classify, cwd=work, stdout=log_handle, stderr=subprocess.STDOUT, check=True, env=classifier_env)
+        candidates = sorted(work.glob("RM_*/consensi.fa.classified"))
+    if len(candidates) != 1 or candidates[0].stat().st_size == 0:
+        raise RuntimeError(f"missing classified library for {row['taxon_id']}")
+    library = candidates[0].resolve()
+    payload.update({
+        "status": "completed",
+        "completed_utc": datetime.now(timezone.utc).isoformat(),
         "classified_library": str(library),
         "classified_library_bytes": library.stat().st_size,
         "classified_library_sha256": digest(library),
         "scope": "Per-taxon de-novo repeat-library discovery. It does not annotate all repeat instances or support genome-architecture inference by itself."
-    }
+    })
     atomic_json(receipt, payload)
     print(f"completed {row['taxon_id']}")
 

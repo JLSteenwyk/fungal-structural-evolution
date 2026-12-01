@@ -20,10 +20,15 @@ Before any tool invocation, the controller performs a fresh SHA-256 check of
 the compressed publisher-bound FASTA, decompresses it, and checks its record
 and base census against the immutable manifest. It runs BuildDatabase with
 RMBlast then RepeatModeler 2.0.9 with eight threads and a taxon-derived,
-documented seed. A completed receipt requires one non-empty classified library
-and its SHA-256. RepeatModeler discovery is not a genome-wide repeat annotation
-and therefore cannot by itself support a claim about repeat content, synteny or
-structural evolution.
+documented seed. A usual completed receipt requires one non-empty classified library and its
+SHA-256. A distinct `completed_no_families` receipt is permitted only when the
+completed RepeatModeler log explicitly reports `No families identified` and the
+raw consensus is empty. This terminal discovery outcome is retained separately
+from a classified library: RepeatMasker and later genome-context stages must
+explicitly declare whether they emit a no-library result or exclude that taxon.
+RepeatModeler discovery is not a genome-wide repeat annotation and therefore
+cannot by itself support a claim about repeat content, synteny or structural
+evolution.
 
 The worker pins both layers of FamDB configuration: `FAMDB_DIR` identifies the
 FamDB program installation for RepeatModeler, and its local `famdb.conf` points
