@@ -1,0 +1,39 @@
+{
+  "unit": "fungal-full-atlas-missing-pae-recovery-readback-20261202-v3.service",
+  "pid": 1930565,
+  "created": 1796232474.19,
+  "cmdline": [
+    "/home/bizon/anaconda3/bin/python3",
+    "scripts/run_after_verified_dependencies_v2.py",
+    "--plan",
+    "metadata/full_atlas_missing_pae_recovery_readback_wait_plan_20261202_v3.json"
+  ],
+  "plan": "metadata/full_atlas_missing_pae_recovery_readback_wait_plan_20261202_v3.json",
+  "plan_sha256": "12d295b45a70618111d7aa49111e18329c6355cf3a17fcd540503a434c3f6beb",
+  "checked_utc": "2026-12-02T17:27:54.926545+00:00",
+  "actual_cgroup_limits": {
+    "cpu.max": "200000 100000",
+    "memory.max": "17179869184",
+    "memory.swap.max": "0"
+  },
+  "systemd_launch_command": [
+    "systemd-run",
+    "--user",
+    "--collect",
+    "--unit=fungal-full-atlas-missing-pae-recovery-readback-20261202-v3.service",
+    "--working-directory=/mnt/ca1e2e99-718e-417c-9ba6-62421455971a/STRUCTURAL_GENOMICS",
+    "--property=CPUQuota=200%",
+    "--property=MemoryMax=16G",
+    "--property=MemorySwapMax=0",
+    "--setenv=PYTHONUNBUFFERED=1",
+    "--setenv=OPENBLAS_NUM_THREADS=1",
+    "--setenv=OMP_NUM_THREADS=1",
+    "--setenv=MKL_NUM_THREADS=1",
+    "/home/bizon/anaconda3/bin/python3",
+    "scripts/run_after_verified_dependencies_v2.py",
+    "--plan",
+    "metadata/full_atlas_missing_pae_recovery_readback_wait_plan_20261202_v3.json"
+  ],
+  "scientific_eligibility": false,
+  "scope": "Bounded replacement-aware independent PAE recovery readback; no biological analysis."
+}
