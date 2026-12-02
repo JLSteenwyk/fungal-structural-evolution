@@ -24,8 +24,9 @@ documented seed. A usual completed receipt requires one non-empty classified lib
 SHA-256. A distinct `completed_no_families` receipt is permitted only when the
 completed RepeatModeler log explicitly reports `No families identified` and the
 raw consensus is empty. This terminal discovery outcome is retained separately
-from a classified library: RepeatMasker and later genome-context stages must
-explicitly declare whether they emit a no-library result or exclude that taxon.
+from a classified library. The combined-library builder emits a Dfam-only
+RepeatMasker library for this state, preserving the taxon and explicit
+`completed_no_families` provenance rather than silently excluding it.
 RepeatModeler discovery is not a genome-wide repeat annotation and therefore
 cannot by itself support a claim about repeat content, synteny or structural
 evolution.
