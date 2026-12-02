@@ -2,8 +2,9 @@
 
 This is the required all-instance repeat annotation after complete de-novo
 library discovery. It will submit all 526 taxa only after the independent
-RepeatModeler audit verifies one classified consensus library per manifest
-taxon. It does not use a discovery subset or select a smaller taxon panel.
+RepeatModeler audit verifies either a classified consensus library or an
+explicit `completed_no_families` outcome per manifest taxon. It does not use a
+discovery subset or select a smaller taxon panel.
 
 For each taxon, a source-bound worker will verify the completed RepeatModeler
 library and combine it with the fungi-and-ancestor curated Dfam consensus
