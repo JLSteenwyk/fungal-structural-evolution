@@ -1,0 +1,46 @@
+{
+  "dependencies": [
+    "metadata/full_atlas_pae_failure_retry_launch_20261202_v2.json"
+  ],
+  "command": [
+    "/home/bizon/anaconda3/bin/python3",
+    "scripts/run_weighted_fit_controller_software_stage.py",
+    "--resources",
+    "metadata/full_atlas_pae_failure_retry_readback_resources_20261021_v1.json",
+    "--execution",
+    "metadata/full_atlas_pae_failure_retry_readback_execution_20261202_v2.json",
+    "--receipt",
+    "metadata/full_atlas_pae_failure_retry_readback_20261202_v2.json",
+    "--",
+    "/home/bizon/anaconda3/bin/python3",
+    "scripts/readback_full_atlas_pae_failure_retry_v2.py",
+    "--queue",
+    "results/structures/full-atlas-pae-inventory-20261005-v1/missing_afdb_models.jsonl",
+    "--preserved-manifest",
+    "results/structures/full-atlas-missing-pae-retrieval-20261005-v2/retrieval_dispositions.jsonl.gz",
+    "--recovery-manifest",
+    "results/structures/full-atlas-missing-pae-recovery-20261021-v1/recovery_dispositions.jsonl.gz",
+    "--recovery-readback",
+    "metadata/full_atlas_missing_pae_recovery_readback_20261202_v3.json",
+    "--retry-manifest",
+    "results/structures/full-atlas-pae-failure-retry-20261202-v2/retry_dispositions.jsonl.gz",
+    "--retry-receipt",
+    "metadata/full_atlas_pae_failure_retry_20261202_v2.json",
+    "--output",
+    "results/structures/full-atlas-pae-failure-retry-readback-20261202-v2",
+    "--receipt",
+    "metadata/full_atlas_pae_failure_retry_readback_20261202_v2.json"
+  ],
+  "pins": {
+    "metadata/full_atlas_pae_failure_retry_launch_20261202_v2.json": "29b3dfd8965dc139a7b6c6e7e50f4db5ae2ad364118960009e1e05928398c04e",
+    "metadata/full_atlas_pae_failure_retry_readback_resources_20261021_v1.json": "1b3c95dede74c37ad6343e91fa2cc295702518cd97ec65c237030b66ec41a19c",
+    "results/structures/full-atlas-pae-inventory-20261005-v1/missing_afdb_models.jsonl": "55cb85ff4998a8eec51a9f23157e22b30ce372158defbe608d2af17ad9c8e302",
+    "results/structures/full-atlas-missing-pae-retrieval-20261005-v2/retrieval_dispositions.jsonl.gz": "6d20130fdf422ceeb575817ce469ed74d0e096ac7e26d287a7d0c68cf2879f3c",
+    "results/structures/full-atlas-missing-pae-recovery-20261021-v1/recovery_dispositions.jsonl.gz": "e779c97e1b65ac6e39748ce753f992c31b6dae9005d945f736e5661ce0435371",
+    "scripts/run_after_verified_dependencies_v2.py": "e8e8378c490e4113bc59c77f96906b00203cdc31e6ad7c2957d9f9c79d627a84",
+    "scripts/run_weighted_fit_controller_software_stage.py": "00627141747d8df282cd792f71570d176a4707c398014239f3e2aae1031664f6",
+    "scripts/readback_full_atlas_pae_failure_retry_v2.py": "5ac8dcc28168f346bd1489f783c864f3fd7e2f38c26f3382a79a849b5ff0cb09",
+    "/mnt/ca1e2e99-718e-417c-9ba6-62421455971a/STRUCTURAL_GENOMICS/scripts/launch_full_atlas_pae_failure_retry_readback_v2.py": "572b32b541ad825f0c0504cb022dcb3bfc039d751d7fcdd26b75a86850549658"
+  },
+  "scope": "Wait for the exact successful serial final-failure retry, then run a bounded independent source-key closure. No HTTP retrieval, cache mutation, GPU prediction, or biological inference."
+}
