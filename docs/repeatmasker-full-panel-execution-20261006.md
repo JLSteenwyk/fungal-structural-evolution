@@ -7,9 +7,13 @@ taxon. It does not use a discovery subset or select a smaller taxon panel.
 
 For each taxon, a source-bound worker will verify the completed RepeatModeler
 library and combine it with the fungi-and-ancestor curated Dfam consensus
-extract. The latter contains nine Dfam 4.0 records in the current release; its
-checksum and original FamDB audit are pinned in the configuration. Distinct
-`RM2__` and `DFAM40__` prefixes preserve the source of every library record.
+extract. A verified no-family discovery receipt instead produces a Dfam-only
+library with its status retained in the library receipt. The worker atomically
+materializes either gzip or plain source FASTA and verifies the frozen record/
+base census before RepeatMasker. The Dfam extract contains nine Dfam 4.0
+records in the current release; its checksum and original FamDB audit are
+pinned in the configuration. Distinct `RM2__` and `DFAM40__` prefixes preserve
+the source of every library record.
 
 RepeatMasker 4.2.4 will use RMBlast with eight threads, sensitive mode,
 lowercase masking, GFF, alignment, and no bacterial insertion-sequence check.

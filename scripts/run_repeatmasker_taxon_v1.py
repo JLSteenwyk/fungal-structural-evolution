@@ -31,6 +31,26 @@ def census(path: Path) -> tuple[int, int]:
     return records, bases
 
 
+def materialize_source_fasta(source: Path, destination: Path, expected_records: int, expected_bases: int) -> tuple[int, int]:
+    """Atomically materialize either a gzip or plain FASTA after a census check."""
+    if destination.exists():
+        observed = census(destination)
+        if observed == (expected_records, expected_bases):
+            return observed
+    temporary = destination.with_suffix(destination.suffix + ".tmp")
+    with source.open("rb") as handle:
+        compressed = handle.read(2) == bytes((0x1F, 0x8B))
+    opener = gzip.open if compressed else Path.open
+    with opener(source, "rb") as input_handle, temporary.open("wb") as output_handle:
+        shutil.copyfileobj(input_handle, output_handle, length=1024 * 1024)
+    observed = census(temporary)
+    if observed != (expected_records, expected_bases):
+        temporary.unlink(missing_ok=True)
+        raise ValueError(f"materialized FASTA census mismatch for {source}")
+    os.replace(temporary, destination)
+    return observed
+
+
 def write_json_atomic(path: Path, payload: dict) -> None:
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
@@ -39,11 +59,18 @@ def write_json_atomic(path: Path, payload: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, required=True)
-    parser.add_argument("--task-index", type=int, required=True)
-    parser.add_argument("--library-builder", type=Path, required=True)
-    parser.add_argument("--repeatmasker", type=Path, required=True)
+    parser.add_argument("--config", type=Path)
+    parser.add_argument("--task-index", type=int)
+    parser.add_argument("--library-builder", type=Path)
+    parser.add_argument("--repeatmasker", type=Path)
+    parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
+    if args.self_test:
+        self_test()
+        print("passed_repeatmasker_fasta_materialization_control")
+        return
+    if None in (args.config, args.task_index, args.library_builder, args.repeatmasker):
+        parser.error("--config, --task-index, --library-builder and --repeatmasker are required")
     config_path = args.config.resolve()
     config = json.loads(config_path.read_text())
     root = config_path.parent.parent
@@ -86,12 +113,8 @@ def main() -> None:
         raise ValueError(f"combined-library checksum mismatch for {row['taxon_id']}")
 
     fasta = work / "source.fasta"
-    if not fasta.exists():
-        with gzip.open(source, "rb") as input_handle, fasta.open("wb") as output_handle:
-            shutil.copyfileobj(input_handle, output_handle, length=1024 * 1024)
-    records, bases = census(fasta)
-    if records != int(row["fasta_records"]) or bases != int(row["fasta_bases"]):
-        raise ValueError(f"decompressed FASTA census mismatch for {row['taxon_id']}")
+    records, bases = materialize_source_fasta(
+        source, fasta, int(row["fasta_records"]), int(row["fasta_bases"]))
     output_dir = work / "annotation"
     output_dir.mkdir(exist_ok=True)
     log = work / "run.log"
@@ -129,6 +152,22 @@ def main() -> None:
     }
     write_json_atomic(receipt_path, result)
     print(f"completed {row['taxon_id']}")
+
+
+def self_test() -> None:
+    import tempfile
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        plain = root / "plain.fasta"
+        plain.write_text("\n".join([">a", "ACGT", ">b", "AA", ""]))
+        output = root / "output.fasta"
+        assert materialize_source_fasta(plain, output, 2, 6) == (2, 6)
+        compressed = root / "compressed.fasta.gz"
+        with gzip.open(compressed, "wt") as handle:
+            handle.write(plain.read_text())
+        output.write_text("\n".join([">partial", "A", ""]))
+        assert materialize_source_fasta(compressed, output, 2, 6) == (2, 6)
+        assert output.read_text() == plain.read_text()
 
 
 if __name__ == "__main__":
