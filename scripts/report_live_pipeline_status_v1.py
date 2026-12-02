@@ -31,6 +31,34 @@ def host_memory(meminfo_path=Path('/proc/meminfo')):
     }
 
 
+def memory_advisory(observation):
+    """Classify memory headroom without treating host counters as a reservation."""
+    available = observation['ram_available_fraction']
+    swap_total = observation['swap_total_bytes']
+    swap_used = observation['swap_used_bytes']
+    swap_fraction = swap_used / swap_total if swap_total else 0.0
+    if available < .10:
+        severity = 'critical'
+        recommendation = ('Do not admit additional memory-intensive work until host RAM headroom '
+                          'has recovered; inspect active consumers and OOM events first.')
+    elif available < .20 or swap_fraction >= .95:
+        severity = 'warning'
+        recommendation = ('Avoid admitting additional memory-intensive work without an explicit '
+                          'headroom check; saturated swap can increase latency and OOM risk.')
+    else:
+        severity = 'normal'
+        recommendation = ('Host-level counters show usable headroom, but they do not reserve RAM '
+                          'for unmanaged processes or guarantee an OOM-free admission.')
+    return {
+        'severity': severity,
+        'ram_available_fraction': available,
+        'swap_used_fraction': swap_fraction,
+        'recommendation': recommendation,
+        'scope': ('Threshold-based operational advisory only; it does not establish a safe '
+                  'resource allocation or predict an out-of-memory event.'),
+    }
+
+
 def unit(name):
     result = subprocess.run(
         ['systemctl', '--user', 'show', name, '-p', 'ActiveState', '-p', 'SubState', '-p', 'MainPID'],
@@ -105,6 +133,10 @@ def self_test():
         observed = host_memory(meminfo)
         assert observed['ram_available_fraction'] == .25
         assert observed['swap_used_bytes'] == 6 * 1024
+        assert memory_advisory(observed)['severity'] == 'normal'
+        constrained = dict(observed, ram_available_fraction=.25, swap_total_bytes=10, swap_used_bytes=10)
+        assert memory_advisory(constrained)['severity'] == 'warning'
+        assert memory_advisory(dict(observed, ram_available_fraction=.09))['severity'] == 'critical'
         database = Path(temporary) / 'index.sqlite3'
         connection = sqlite3.connect(database)
         connection.execute('CREATE TABLE source (state TEXT)')
@@ -126,6 +158,7 @@ def main():
         payload = json.loads(repeat_audits[-1].read_text())
         repeat = dict(audit=str(repeat_audits[-1].relative_to(ROOT)), counts=payload.get('counts', {}))
     scheduler = subprocess.run(['scontrol', 'ping'], text=True, capture_output=True, check=False)
+    memory = host_memory()
     value = dict(
         status='live_pipeline_status_advisory',
         pae_recovery=(recovery_with_projection(json.loads(recovery.read_text()))
@@ -134,7 +167,8 @@ def main():
         pmsf=dict(completed_receipts=pmsf_completed, expected_fits=16),
         repeatmodeler=repeat,
         scheduler=dict(returncode=scheduler.returncode, message=(scheduler.stdout + scheduler.stderr).strip()),
-        host_memory=host_memory(),
+        host_memory=memory,
+        host_memory_advisory=memory_advisory(memory),
         services=[unit(name) for name in (
             'fungal-full-atlas-missing-pae-recovery-20261021-v1.service',
             'fungal-full-atlas-missing-pae-recovery-readback-20261021-v1.service',
