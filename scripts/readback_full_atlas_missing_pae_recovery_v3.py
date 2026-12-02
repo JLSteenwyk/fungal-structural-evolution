@@ -186,17 +186,29 @@ def self_test(script):
         root = Path(temporary); queue = root/'queue'; old = root/'old.gz'; recovery = root/'recovery.gz'
         models = [dict(model_id=f'M{i}', version=6, sequence_sha256=str(i), length=2, pae_url=f'https://x/{i}') for i in range(3)]
         queue.write_text(''.join(json.dumps(model) + '\n' for model in models))
+        raw = json.dumps([dict(predicted_aligned_error=[[0, 1], [1, 0]], max_predicted_aligned_error=2)],
+                         separators=(',', ':')).encode()
+        matrix = root/'M0.json.gz'
+        with gzip.open(matrix, 'wb') as handle:
+            handle.write(raw)
+        success_receipt = dict(status='verified', model_id='M0', version=6, sequence_sha256='0', length=2,
+                               url='https://x/0', path=str(matrix), compressed_bytes=matrix.stat().st_size,
+                               gzip_sha256=digest(matrix), json_bytes=len(raw), json_sha256=hashlib.sha256(raw).hexdigest())
+        success_receipt_path = root/'M0.receipt.json'
+        success_receipt_path.write_text(json.dumps(success_receipt))
+        success_row = dict(model=models[0], status='retrieval_verified', receipt_path=str(success_receipt_path),
+                           receipt_sha256=digest(success_receipt_path), receipt=success_receipt)
         with gzip.open(old, 'wt') as h:
-            h.write(json.dumps(dict(model=models[0], status='retrieval_failed', error_type='HTTPError', error='429'))+'\n')
+            h.write(json.dumps(success_row)+'\n')
             h.write(json.dumps(dict(model=models[1], status='retrieval_failed', error_type='HTTPError', error='429'))+'\n')
         with gzip.open(recovery, 'wt') as h:
             h.write(json.dumps(dict(model=models[1], status='retrieval_failed', error_type='HTTPError', error='429'))+'\n')
             h.write(json.dumps(dict(model=models[2], status='retrieval_failed', error_type='HTTPError', error='429'))+'\n')
-            h.write(json.dumps(dict(model=models[0], status='retrieval_failed', error_type='HTTPError', error='429'))+'\n')
-        prep = root/'prep'; prep.write_text(json.dumps(dict(status='prepared_interrupted_full_atlas_pae_recovery_queue', retained_manifest_sha256=digest(old), retained_dispositions=dict(retrieval_verified=0, retrieval_failed=2), recovery_models=3)))
-        producer = root/'producer'; producer.write_text(json.dumps(dict(status='completed_full_atlas_missing_pae_recovery_attempts_pending_independent_readback', counts=dict(verified=0, failed=3))))
+        prep = root/'prep'; prep.write_text(json.dumps(dict(status='prepared_interrupted_full_atlas_pae_recovery_queue', retained_manifest_sha256=digest(old), retained_dispositions=dict(retrieval_verified=1, retrieval_failed=1), recovery_models=2)))
+        producer = root/'producer'; producer.write_text(json.dumps(dict(status='completed_full_atlas_missing_pae_recovery_attempts_pending_independent_readback', counts=dict(verified=0, failed=2))))
         result = audit(queue, old, recovery, prep, producer, root/'out', root/'receipt', script)
-        assert result['replaced_preserved_failures'] == 2 and result['final_dispositions']['retrieval_failed'] == 3
+        assert (result['replaced_preserved_failures'] == 1 and result['final_dispositions'] ==
+                dict(retrieval_verified=1, retrieval_failed=2) and result['verified_directional_entries'] == 4)
     return 'recovery_replaces_retained_failures'
 
 
