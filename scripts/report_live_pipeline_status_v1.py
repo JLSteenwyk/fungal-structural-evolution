@@ -105,6 +105,7 @@ def main():
         services=[unit(name) for name in (
             'fungal-full-atlas-missing-pae-recovery-20261021-v1.service',
             'fungal-full-atlas-missing-pae-recovery-readback-20261021-v1.service',
+            'fungal-full-atlas-missing-pae-recovery-readback-20261202-v3.service',
             'fungal-full-atlas-pae-failure-retry-20261021-v1.service',
             'fungal-full-atlas-pae-failure-retry-readback-20261021-v1.service',
             'fungal-full-atlas-pae-recovery-lineage-20261021-v2.service',
