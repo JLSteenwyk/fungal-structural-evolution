@@ -2,6 +2,7 @@
 """Report live execution state without changing any project artifact."""
 import json
 from pathlib import Path
+import sqlite3
 import subprocess
 import tempfile
 
@@ -66,6 +67,29 @@ def recovery_with_projection(value):
     return value
 
 
+def source_index_progress(path):
+    """Read bounded disposition counts from a live reader index, if available."""
+    if not path.exists():
+        return {'state': 'not_started_or_unavailable'}
+    try:
+        connection = sqlite3.connect(f'file:{path}?mode=ro', uri=True, timeout=.1)
+        try:
+            counts = dict(connection.execute('SELECT state, COUNT(*) FROM source GROUP BY state'))
+        finally:
+            connection.close()
+    except sqlite3.Error as error:
+        return {'state': 'temporarily_unreadable', 'error_type': type(error).__name__}
+    expected = sum(counts.values())
+    indexed = expected - counts.get('missing', 0)
+    return {
+        'state': 'live_source_index_advisory', 'expected_models': expected,
+        'indexed_dispositions': indexed, 'indexed_fraction': indexed / expected if expected else None,
+        'states': counts,
+        'scope': ('A read-only SQLite count of source-key states written by the active reader. '
+                  'It is a progress observation, not a successful integrity-readback receipt.'),
+    }
+
+
 def self_test():
     projected = recovery_with_projection({
         'counts': {'attempted': 50}, 'expected_models': 100, 'elapsed_seconds': 25,
@@ -81,11 +105,19 @@ def self_test():
         observed = host_memory(meminfo)
         assert observed['ram_available_fraction'] == .25
         assert observed['swap_used_bytes'] == 6 * 1024
+        database = Path(temporary) / 'index.sqlite3'
+        connection = sqlite3.connect(database)
+        connection.execute('CREATE TABLE source (state TEXT)')
+        connection.executemany('INSERT INTO source VALUES (?)', [('missing',), ('preserved_verified',)])
+        connection.commit(); connection.close()
+        progress = source_index_progress(database)
+        assert progress['expected_models'] == 2 and progress['indexed_dispositions'] == 1
 
 
 def main():
     self_test()
     recovery = ROOT / 'results/structures/full-atlas-missing-pae-recovery-20261021-v1/state.json'
+    recovery_readback_index = ROOT / 'results/structures/full-atlas-missing-pae-recovery-readback-20261202-v3/source-key-index.sqlite3'
     pmsf = ROOT / 'results/phylogeny/native-taxon-PMSF-refits-20261001-v1'
     pmsf_completed = len(list(pmsf.glob('*/receipt.json')))
     repeat_audits = sorted((ROOT / 'metadata').glob('repeatmodeler_full_panel_progress_audit_*.json'))
@@ -98,6 +130,7 @@ def main():
         status='live_pipeline_status_advisory',
         pae_recovery=(recovery_with_projection(json.loads(recovery.read_text()))
                       if recovery.exists() else dict(state='not_started_or_unavailable')),
+        pae_recovery_readback=source_index_progress(recovery_readback_index),
         pmsf=dict(completed_receipts=pmsf_completed, expected_fits=16),
         repeatmodeler=repeat,
         scheduler=dict(returncode=scheduler.returncode, message=(scheduler.stdout + scheduler.stderr).strip()),
