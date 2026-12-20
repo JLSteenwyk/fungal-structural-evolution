@@ -46,6 +46,7 @@ def main():
     p.add_argument('--http-workers', type=int, default=2); p.add_argument('--window', type=int, default=64)
     p.add_argument('--minimum-free-gib', type=int, default=1024)
     a = p.parse_args()
+    a.cache = a.cache.resolve()
     if a.output.exists() or a.receipt.exists(): raise FileExistsError('Fresh output and receipt paths required')
     if a.http_workers < 1 or a.window < a.http_workers: raise ValueError('Invalid HTTP concurrency/window')
     if shutil.disk_usage(a.cache).free < a.minimum_free_gib * 2**30: raise RuntimeError('Insufficient disk reserve')
