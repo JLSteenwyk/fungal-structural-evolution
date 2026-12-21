@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Retry only explicit recovery failures in a validated PAE closure ledger."""
+import argparse,gzip,hashlib,io,json,sqlite3
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor,as_completed
+from datetime import datetime,timezone
+from pathlib import Path
+from retrieve_marker_pae import retrieve
+def sha(p):
+ h=hashlib.sha256()
+ with Path(p).open('rb') as f:
+  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+ return h.hexdigest()
+def key(m):return f"{m['model_id']}-v{m['version']}"
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--closure-receipt',type=Path,required=True);p.add_argument('--ledger',type=Path,required=True);p.add_argument('--cache',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--http-workers',type=int,default=2);a=p.parse_args();a.cache=a.cache.resolve()
+ if a.output.exists() or a.receipt.exists():raise FileExistsError('Fresh output and receipt required')
+ closure=json.loads(a.closure_receipt.read_text())
+ if closure.get('status')!='passed_checkpoint_pae_recovery_retry_closure':raise ValueError('Validated closure receipt required')
+ con=sqlite3.connect(f'file:{a.ledger.resolve()}?mode=ro',uri=True)
+ try:
+  targets=[]
+  for k,raw in con.execute("select k,model from source where state='recovery_failed' order by rowid"):
+   m=json.loads(raw)
+   if key(m)!=k:raise ValueError('Ledger key mismatch')
+   targets.append(m)
+ finally:con.close()
+ if len(targets)!=closure['final_states'].get('recovery_failed'):raise ValueError('Failure census differs from closure ledger')
+ a.output.mkdir(parents=True);queue=a.output/'retry_models.jsonl'
+ with queue.open('x') as f:
+  for m in targets:f.write(json.dumps(m,separators=(',',':'))+'\n')
+ def fetch(m):
+  d=a.cache/m['sequence_sha256'][:2];d.mkdir(exist_ok=True);rp=d/f'{key(m)}.receipt.json'
+  if rp.exists():raise RuntimeError('Retry target unexpectedly has a receipt')
+  return retrieve(m,d)
+ counts=Counter();errors=Counter();manifest=a.output/'retry_dispositions.jsonl.gz'
+ with manifest.open('xb') as raw,gzip.GzipFile(filename='',mode='wb',fileobj=raw,mtime=0) as gz,io.TextIOWrapper(gz,encoding='utf-8',newline='') as out,ThreadPoolExecutor(max_workers=a.http_workers) as pool:
+  jobs={pool.submit(fetch,m):m for m in targets}
+  for future in as_completed(jobs):
+   m=jobs[future];counts['attempted']+=1
+   try:r=future.result()
+   except Exception as e:errors[type(e).__name__]+=1;counts['failed']+=1;row=dict(model=m,status='retrieval_failed',error_type=type(e).__name__,error=str(e))
+   else:
+    if r.get('status')!='verified' or any(r.get(x)!=m[x] for x in ('model_id','version','sequence_sha256','length')):raise ValueError('Retriever identity mismatch')
+    rp=Path(r['path']).with_name(f'{key(m)}.receipt.json');counts['verified']+=1;row=dict(model=m,status='retrieval_verified',receipt_path=str(rp),receipt_sha256=sha(rp),receipt=r)
+   out.write(json.dumps(row,separators=(',',':'),allow_nan=False)+'\n')
+ if counts['attempted']!=len(targets):raise ValueError('Retry census differs')
+ result=dict(status='completed_pae_closure_failure_retry_pending_readback',checked_utc=datetime.now(timezone.utc).isoformat(),expected_models=len(targets),counts=dict(counts),error_types=dict(errors),closure_receipt_sha256=sha(a.closure_receipt),ledger_sha256=sha(a.ledger),retry_manifest_sha256=sha(manifest),source_hashes={str(Path(__file__)):sha(__file__)},scientific_eligibility=False,gpu=False,new_predictions=0,scope='One bounded retry per explicit recovery failure in the validated PAE closure ledger; verified cache entries cannot be overwritten.')
+ with a.receipt.open('x') as f:json.dump(result,f,indent=2);f.write('\n')
+ print(json.dumps(result,indent=2))
+if __name__=='__main__':main()
