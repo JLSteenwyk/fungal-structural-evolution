@@ -2,6 +2,7 @@
 """Report live execution state without changing any project artifact."""
 import json
 from pathlib import Path
+import shutil
 import sqlite3
 import subprocess
 import tempfile
@@ -9,6 +10,22 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def project_storage(root=ROOT):
+    """Check distinct filesystems without writing or creating a fallback directory."""
+    result = {}
+    for label, location in [('project', root), ('seagate', root/'results'/'seagate')]:
+        try:
+            if not location.is_dir():
+                result[label] = dict(available=False)
+                continue
+            free = shutil.disk_usage(location).free
+            result[label] = dict(available=True, free_bytes=free, free_gib=round(free/2**30, 1),
+                                 separate_from_project=location.stat().st_dev != root.stat().st_dev)
+        except OSError as error:
+            result[label] = dict(available=False, error=type(error).__name__)
+    return result
 
 
 def host_memory(meminfo_path=Path('/proc/meminfo')):
@@ -146,6 +163,14 @@ def self_test():
         'counts': {'attempted': 0}, 'expected_models': 100, 'elapsed_seconds': 25,
     })
     with tempfile.TemporaryDirectory() as temporary:
+        test_root = Path(temporary)
+        assert not project_storage(test_root)['seagate']['available']
+        (test_root/'results').mkdir()
+        alias = test_root/'results'/'seagate'
+        alias.symlink_to(test_root/'missing')
+        assert not project_storage(test_root)['seagate']['available']
+        (test_root/'missing').mkdir()
+        assert not project_storage(test_root)['seagate']['separate_from_project']
         meminfo = Path(temporary) / 'meminfo'
         meminfo.write_text('MemTotal:       100 kB\nMemAvailable: 25 kB\nSwapTotal: 10 kB\nSwapFree: 4 kB\n')
         observed = host_memory(meminfo)
@@ -205,6 +230,7 @@ def main():
         repeatmodeler=repeat,
         scheduler=dict(returncode=scheduler.returncode, message=(scheduler.stdout + scheduler.stderr).strip()),
         host_memory=memory,
+        storage=project_storage(),
         host_memory_advisory=memory_advisory(memory),
         services=[unit('fungal-pae-final-readback-20261223-v1.service'), qc_service] + [unit(name) for name in (
             'fungal-full-atlas-missing-pae-recovery-20261021-v1.service',

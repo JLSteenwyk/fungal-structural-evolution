@@ -53,13 +53,22 @@ root to inspect the three immutable-receipt gates. Its `--require-ready` mode
 exits nonzero until every receipt is present, readable, and has a completed or
 passed status; it is a launch guard, not evidence of biological eligibility.
 
-After that guard passes, create a fresh host measurement immediately before the
-native run; do not reuse a prior measurement:
+For the next full-atlas run on the project host, put the new cluster output
+and its temporary files under `results/seagate/structural_clusters`. The
+original database remains on the NVMe drive. Check the mount with
+`python3 scripts/report_live_pipeline_status_v1.py`. The local
+`results/seagate` link points at the results directory on the second drive.
+If the link is unavailable or points to the same filesystem, check the mount
+before creating any output. On another host, substitute its bulk storage
+location throughout the launch plan.
+
+Measure the selected output filesystem again immediately before launching.
+Use the same parent for the clustering plan's new output directory.
 
 ```bash
 python3 scripts/preflight_full_prediction_atlas_clustering_v1.py \
   --database results/structural_clusters/full-prediction-atlas-database-20261006-v2 \
-  --output-parent results/structural_clusters \
+  --output-parent results/seagate/structural_clusters \
   --receipt metadata/full_atlas_clustering_resource_preflight_YYYYMMDD_v1.json
 ```
 
