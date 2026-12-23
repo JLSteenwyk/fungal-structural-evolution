@@ -13,7 +13,16 @@ project-level manifests, atlas records and immutable receipts. The
 explains how the comparative structural-genomics precedent informs this project
 and which phylogenetic, structural and genomic extensions are required.
 
-## Current checkpoint — 5–6 October 2026 UTC
+## Current checkpoint — 23 December 2026 UTC
+
+We verified the last 33,545 retried PAE matrices, closing the recovery list
+with zero unresolved failures. Joint PAE and pLDDT screening has started for
+all **2,961,055 predictions**. We also completed 560 tree comparisons across
+four taxon sets. The [confidence and tree analysis](docs/atlas-confidence-and-tree-sensitivity-20261223.md)
+reports which branches are consistently supported and describes the remaining
+steps for testing sequence and structural change.
+
+## Historical checkpoint — 5–6 October 2026 UTC
 
 The [full annotation-coordinate registry](docs/full-annotation-coordinate-registry-20261005.md)
 producer has completed across all 526 entries and **5,927,745 source protein products**,

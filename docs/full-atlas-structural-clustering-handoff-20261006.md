@@ -30,8 +30,8 @@ then bind their hashes in its own plan:
    passed every source model, independently rechecking original coordinate,
    residue-confidence, archive, and rejection dispositions.
 2. The completed recovery-lineage PAE receipt and independent retry closure
-   (`metadata/full_atlas_pae_recovery_retry_lineage_20261021_v1.json` and
-   `metadata/full_atlas_pae_failure_retry_readback_20261021_v1.json`). These
+   (`metadata/full_atlas_pae_final_lineage_20261223_v1.json` and
+   `metadata/full_atlas_pae_final_readback_20261223_v1.json`). These
    replace the interrupted V2 receipt, preserve unsuccessful dispositions, and
    do not establish confidence calibration.
 3. A fresh resource preflight that measures available memory, disk, and the
@@ -79,11 +79,10 @@ refuses an incomplete/running receipt, a mismatched lookup count or a reused
 plan/output path. The arguments remain an explicit, reviewable analytical
 choice; they must not be supplied implicitly or inherited from an older atlas.
 
-The pending MAFFT reconciliation recovery and 16-condition species-tree
-sensitivity collection are separate requirements for later branch and
-duplication interpretation. They are not substitutes for the coordinate/PAE
-gates, and structural clusters must not be called orthogroups before
-reconciliation and homology review.
+The [16 PMSF fits and tree comparisons](atlas-confidence-and-tree-sensitivity-20261223.md)
+are complete. Verify reconciliation coverage, homology and structural confidence
+before interpreting branch changes or duplication events. Structural clusters
+alone cannot establish orthology.
 
 ## Planned native analysis and required audits
 

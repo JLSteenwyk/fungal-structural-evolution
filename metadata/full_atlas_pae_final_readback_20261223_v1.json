@@ -1,0 +1,32 @@
+{
+  "status": "passed_final_atlas_pae_retry_readback",
+  "checked_utc": "2026-12-23T18:27:59.858918+00:00",
+  "expected_models": 2905096,
+  "final_states": {
+    "checkpoint_verified": 185848,
+    "closure_retry_verified": 6933,
+    "paced_verified": 26612,
+    "preserved_verified": 1889103,
+    "recovery_verified": 796455,
+    "retry_verified": 145
+  },
+  "final_explicit_failures": 0,
+  "rechecked_matrices": 33545,
+  "rechecked_directional_entries": 4205330588,
+  "compressed_bytes": 1588210692,
+  "json_bytes": 11192113919,
+  "ledger": "results/structures/full-atlas-pae-final-20261223-v1/source-key-index.sqlite3",
+  "ledger_sha256": "a1a75ed71416285d6adbc80f89d6f7e3b3ce67c02be6d5ebd01b7a8ec0e16404",
+  "source_hashes": {
+    "results/structures/full-atlas-checkpoint-pae-closure-readback-20261220-v1/source-key-index.sqlite3": "57576fed94ef99a48d76ed74df4a8902471ec5d7949c7507de2c5b4c5f8ca7cd",
+    "results/structures/full-atlas-pae-closure-failure-retry-20261221-v1/retry_dispositions.jsonl.gz": "ad7e0b38d695149aba0916a47ff0e6e0c44a82b41dc83790d13bad89f6358191",
+    "results/structures/full-atlas-paced-pae-transport-retry-20261222-v1/retry_dispositions.jsonl.gz": "59060460522ede6c777bc21fe47a166fd7b5450aabef95a992829fe86a0dd128",
+    "metadata/full_atlas_checkpoint_pae_closure_readback_20261220_v1.json": "03c06c917cd0c865ed7e6fd4ffe320ca29bc44a8041e52b1c248c0e6286e4f47",
+    "metadata/full_atlas_pae_closure_failure_retry_20261221_v1.json": "9d05583def3deb927e4bbdd3916356adf769d6fe29b4fca61c9a0495529119fc",
+    "metadata/full_atlas_paced_pae_transport_retry_20261222_v1.json": "de6a5e586d6e2cc6e9dd91f1082a667b4058dc28024c65417fd2879ec8b8ebc2",
+    "/mnt/ca1e2e99-718e-417c-9ba6-62421455971a/STRUCTURAL_GENOMICS/scripts/close_atlas_pae_retries_v1.py": "dd5eee149c8b41d9839f38f22ca5dd5374a8a7e59b9f31b40d13f8c1faf53b77",
+    "/mnt/ca1e2e99-718e-417c-9ba6-62421455971a/STRUCTURAL_GENOMICS/scripts/readback_checkpoint_pae_closure_v1.py": "11a259327c58b760a12b97a27e88c49f239a10f13934c68dd13eea4199cebbaa"
+  },
+  "scientific_eligibility": false,
+  "scope": "All retry matrices independently checked. Earlier verified states inherited from the frozen ledger."
+}

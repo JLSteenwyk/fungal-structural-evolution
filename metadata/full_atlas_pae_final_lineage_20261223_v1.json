@@ -1,0 +1,31 @@
+{
+  "status": "completed_final_atlas_pae_recovery_lineage",
+  "expected_models": 2905096,
+  "base_states": {
+    "checkpoint_verified": 185848,
+    "preserved_verified": 1889103,
+    "recovery_failed": 33545,
+    "recovery_verified": 796455,
+    "retry_verified": 145
+  },
+  "first_retry": {
+    "attempted": 33545,
+    "verified": 6933,
+    "failed": 26612
+  },
+  "paced_retry": {
+    "attempted": 26612,
+    "verified": 26612
+  },
+  "final_states": {
+    "checkpoint_verified": 185848,
+    "closure_retry_verified": 6933,
+    "paced_verified": 26612,
+    "preserved_verified": 1889103,
+    "recovery_verified": 796455,
+    "retry_verified": 145
+  },
+  "final_explicit_failures": 0,
+  "readback_sha256": "2aa936be0e69e309da34669e790752fea42f0da8727a0e59823ff30bd7f83325",
+  "scientific_eligibility": false
+}

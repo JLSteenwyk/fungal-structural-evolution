@@ -184,17 +184,29 @@ def main():
         repeat = dict(audit=str(repeat_audits[-1].relative_to(ROOT)), counts=payload.get('counts', {}))
     scheduler = subprocess.run(['scontrol', 'ping'], text=True, capture_output=True, check=False)
     memory = host_memory()
+    final_path = ROOT / 'metadata/full_atlas_pae_final_readback_20261223_v1.json'
+    final = json.loads(final_path.read_text()) if final_path.exists() else None
+    qc = ROOT / 'results/structures/full-atlas-confidence-20261223-v1/progress.json'
+    qc_receipt = ROOT / 'metadata/full_atlas_confidence_20261223_v1.json'
+    qc_service = unit('fungal-atlas-confidence-20261223-v1.service')
+    qc_status = (json.loads(qc_receipt.read_text())['status'] if qc_receipt.exists() else
+                 'running' if qc_service.get('ActiveState') == 'active' else
+                 'incomplete' if qc.exists() else 'not_started_or_unavailable')
     value = dict(
         status='live_pipeline_status_advisory',
-        pae_recovery=(recovery_with_projection(json.loads(recovery.read_text()))
+        pae_recovery=(dict(stage=final['status'], expected_models=final['expected_models'],
+                           failed=final['final_explicit_failures']) if final else
+                      recovery_with_projection(json.loads(recovery.read_text()))
                       if recovery.exists() else dict(state='not_started_or_unavailable')),
-        pae_recovery_readback=source_index_progress(recovery_readback_index, readback_started_epoch),
+        pae_recovery_readback=(final or source_index_progress(recovery_readback_index, readback_started_epoch)),
+        atlas_confidence=dict(progress=json.loads(qc.read_text()) if qc.exists() else None,
+                              status=qc_status),
         pmsf=dict(completed_receipts=pmsf_completed, expected_fits=16),
         repeatmodeler=repeat,
         scheduler=dict(returncode=scheduler.returncode, message=(scheduler.stdout + scheduler.stderr).strip()),
         host_memory=memory,
         host_memory_advisory=memory_advisory(memory),
-        services=[unit(name) for name in (
+        services=[unit('fungal-pae-final-readback-20261223-v1.service'), qc_service] + [unit(name) for name in (
             'fungal-full-atlas-missing-pae-recovery-20261021-v1.service',
             'fungal-full-atlas-missing-pae-recovery-readback-20261021-v1.service',
             'fungal-full-atlas-missing-pae-recovery-readback-20261202-v3.service',

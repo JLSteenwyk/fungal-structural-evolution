@@ -9,8 +9,8 @@ from typing import Any
 
 DEFAULT_RECEIPTS = (
     Path("metadata/full_atlas_coordinate_profiles_readback_20261006_v1.json"),
-    Path("metadata/full_atlas_pae_recovery_retry_lineage_20261021_v1.json"),
-    Path("metadata/full_atlas_pae_failure_retry_readback_20261021_v1.json"),
+    Path("metadata/full_atlas_pae_final_lineage_20261223_v1.json"),
+    Path("metadata/full_atlas_pae_final_readback_20261223_v1.json"),
 )
 COORDINATE_STATE = Path(
     "results/structures/full-atlas-coordinate-profiles-readback-20261006-v1/state.json"
@@ -94,7 +94,14 @@ def progress_summary() -> dict[str, Any]:
                 item["expected_models"] = expected_models
                 item["valid_fraction"] = valid / expected_models
             result["coordinate_profiles"] = item
-    if pae:
+    final = read_json_object(DEFAULT_RECEIPTS[2])
+    if final and final.get("status") == "passed_final_atlas_pae_retry_readback":
+        result["missing_pae"] = {
+            "stage": final["status"], "expected_models": final["expected_models"],
+            "verified": sum(n for s, n in final["final_states"].items() if s.endswith("_verified")),
+            "failed": final["final_explicit_failures"],
+        }
+    elif pae:
         counts = pae.get("counts")
         expected = pae.get("expected_models")
         if isinstance(counts, dict) and isinstance(expected, int) and expected > 0:
