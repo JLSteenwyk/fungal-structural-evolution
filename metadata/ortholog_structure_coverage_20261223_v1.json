@@ -1,0 +1,345 @@
+{
+  "status": "checked_ortholog_structure_availability_across_14_views",
+  "pins": {
+    "results/orthology/ortholog-structure-coverage-20261223-v1/index.json": "26d887dc4c006489db8373354152544e663ba72e695f9e4687bc33605628e8d6",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/index-readback.json": "053c0622022db3b0c49f300267386334970f8c15497acd55a3ef2f4fe88e6e0d",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/pairs.json": "acf057a85ecc88c59369bfa33185c2b0a81bb9ed31fe74823fbb4511eb674403",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/families.json": "d17b4689ef5c92524c29610787fd15253f0db099eabe9a29a9c341787950aee9",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/branches.json": "f049684c933ecbf7555409cc32420d0c043ba0888f2a0a6d06e54d5a0aae80a9",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/lca.json": "754442991bce97328d1c30c61a5765c20f1ae7aec8abae57874530dc94b4e9e7",
+    "/mnt/ca1e2e99-718e-417c-9ba6-62421455971a/STRUCTURAL_GENOMICS/scripts/publish_ortholog_coverage_v1.py": "99321cbb5b335936d012798d6c2f0d43d4786574481b765d6b6b3cb465f00c98",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/sequence.u32": "39e37876327b66320fd7c09491a5667343cb3c678c27178962f5b2851e2dd21d",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/pairs-profile.u64": "029cf61ea1e21474dde634e6a79bc901db839bdde51850ca953f2cbbb433d7a5",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/pairs-mafft.u64": "86768f8ac5113457757eb955f20a75603b1f6627aa9b6114350c752711a73448",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/pairs-degree.u32": "4ab9abc34fdd6323290a86d6ce07757f6bc80c7d7c58de4815ecf62bff30f254",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/panel.u8": "11469deadbd5ad26104491e3f4f65ba8949dc1c0e3b3a81c721aa4725978f920",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/families-profile.tsv.gz": "f247804b81fde7f8f6e63eb4ed46728324331b9bf83cf3cad4655f1f68693d66",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/families-mafft.tsv.gz": "9d7d9697400c8c49f342e4514556f6a6f5cbdcbbafd228e5a56b15b668cea925",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/branches.tsv": "c675625f869365eba1eb836629bc4c65c070f0393d817ed0e322546077254099",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/edge-families.tsv.gz": "789401ce870360d3ada78f67d8489b992b4da7deca715b63108a9bb67e8b8f4a",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/conditional-lca-v2.tsv.gz": "08f86636af3b1bf0623cde86ad9a7dd8830d8a6fc476d06f2c692431a34ce881",
+    "metadata/full_atlas_cluster_identity_map_20261007_v1.json": "e2f202cbff1d831ff456120b5f680dc72b0d44cc6f64e6cf96f7961751e2bf31",
+    "results/structures/full-prediction-atlas-union-20261005-v1/protein_source_links.tsv": "d242358f6ea6ea78b0fac9e4db9e86095479db4d70c2ecf6da99f1fc3d50a2e1",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/proteins.u32": "baeee04307e7d2397b314bfe7006c18d8f1280ab0c8e51aee21609cf322e578b",
+    "results/orthology/ortholog-structure-coverage-20261223-v1/candidate-proteins.tsv.gz": "2f9e10d0d924bd0ca89386a2e58335b05e93a1ffb8eed7173634aaf22388074c",
+    "metadata/ortholog_structure_shared_branches_20261223_v1.tsv": "9cd5fcdfe7654dc73c7ffa00c0189b94ef8a645ed8b9958981753a64d752785e"
+  },
+  "proteins": 5815847,
+  "representatives_with_models": 3019669,
+  "candidate_proteins": 329098,
+  "candidate_families": 15866,
+  "strict_families": 6798,
+  "thresholds": {
+    "profile": {
+      "families": 658183,
+      "exact_membership": 656507,
+      "thresholds": {
+        "modeled_taxa": {
+          "1": 376852,
+          "4": 26503,
+          "10": 11529,
+          "25": 6596,
+          "50": 4769,
+          "100": 3455,
+          "200": 2442,
+          "300": 207,
+          "400": 109,
+          "500": 17
+        },
+        "core": {
+          "1": 557423,
+          "4": 30968,
+          "10": 9644,
+          "25": 3698,
+          "50": 2137,
+          "100": 1428,
+          "200": 792,
+          "300": 530,
+          "400": 291,
+          "500": 0
+        },
+        "core_modeled": {
+          "1": 307906,
+          "4": 15866,
+          "10": 5165,
+          "25": 2246,
+          "50": 1430,
+          "100": 819,
+          "200": 367,
+          "300": 26,
+          "400": 18,
+          "500": 0
+        },
+        "core_fungal_modeled": {
+          "1": 266068,
+          "4": 14623,
+          "10": 4751,
+          "25": 2143,
+          "50": 1406,
+          "100": 792,
+          "200": 327,
+          "300": 25,
+          "400": 18,
+          "500": 0
+        },
+        "core_af": {
+          "1": 307899,
+          "4": 15859,
+          "10": 5158,
+          "25": 2239,
+          "50": 1427,
+          "100": 815,
+          "200": 362,
+          "300": 0,
+          "400": 0,
+          "500": 0
+        },
+        "core_esm": {
+          "1": 93,
+          "4": 61,
+          "10": 47,
+          "25": 34,
+          "50": 29,
+          "100": 27,
+          "200": 15,
+          "300": 0,
+          "400": 0,
+          "500": 0
+        },
+        "core_distinct_modeled_sequences": {
+          "1": 307906,
+          "4": 15517,
+          "10": 5095,
+          "25": 2213,
+          "50": 1419,
+          "100": 801,
+          "200": 342,
+          "300": 26,
+          "400": 18,
+          "500": 0
+        },
+        "strict_modeled": {
+          "1": 279683,
+          "4": 6798,
+          "10": 925,
+          "25": 134,
+          "50": 29,
+          "100": 0,
+          "200": 0,
+          "300": 0,
+          "400": 0,
+          "500": 0
+        }
+      }
+    },
+    "mafft": {
+      "families": 658522,
+      "exact_membership": 656507,
+      "thresholds": {
+        "modeled_taxa": {
+          "1": 376882,
+          "4": 26493,
+          "10": 11521,
+          "25": 6596,
+          "50": 4769,
+          "100": 3455,
+          "200": 2442,
+          "300": 207,
+          "400": 109,
+          "500": 17
+        },
+        "core": {
+          "1": 557423,
+          "4": 30968,
+          "10": 9644,
+          "25": 3698,
+          "50": 2137,
+          "100": 1428,
+          "200": 792,
+          "300": 530,
+          "400": 291,
+          "500": 0
+        },
+        "core_modeled": {
+          "1": 307906,
+          "4": 15866,
+          "10": 5165,
+          "25": 2246,
+          "50": 1430,
+          "100": 819,
+          "200": 367,
+          "300": 26,
+          "400": 18,
+          "500": 0
+        },
+        "core_fungal_modeled": {
+          "1": 266068,
+          "4": 14623,
+          "10": 4751,
+          "25": 2143,
+          "50": 1406,
+          "100": 792,
+          "200": 327,
+          "300": 25,
+          "400": 18,
+          "500": 0
+        },
+        "core_af": {
+          "1": 307899,
+          "4": 15859,
+          "10": 5158,
+          "25": 2239,
+          "50": 1427,
+          "100": 815,
+          "200": 362,
+          "300": 0,
+          "400": 0,
+          "500": 0
+        },
+        "core_esm": {
+          "1": 93,
+          "4": 61,
+          "10": 47,
+          "25": 34,
+          "50": 29,
+          "100": 27,
+          "200": 15,
+          "300": 0,
+          "400": 0,
+          "500": 0
+        },
+        "core_distinct_modeled_sequences": {
+          "1": 307906,
+          "4": 15517,
+          "10": 5095,
+          "25": 2213,
+          "50": 1419,
+          "100": 801,
+          "200": 342,
+          "300": 26,
+          "400": 18,
+          "500": 0
+        },
+        "strict_modeled": {
+          "1": 279683,
+          "4": 6798,
+          "10": 925,
+          "25": 134,
+          "50": 29,
+          "100": 0,
+          "200": 0,
+          "300": 0,
+          "400": 0,
+          "500": 0
+        }
+      }
+    }
+  },
+  "pairs": {
+    "profile": {
+      "native_pairs": 561639942,
+      "shared_pairs": 557815636,
+      "shared_modeled": 152606886,
+      "shared_af": 144184924,
+      "shared_esm": 2370317,
+      "shared_modeled_same_sequence": 96139,
+      "shared_single": 147306705,
+      "shared_single_modeled": 43775763,
+      "shared_single_af": 39392625,
+      "shared_single_esm": 1328841,
+      "shared_single_modeled_same_sequence": 20122
+    },
+    "mafft": {
+      "native_pairs": 561517685,
+      "shared_pairs": 557815636,
+      "shared_modeled": 152606886,
+      "shared_af": 144184924,
+      "shared_esm": 2370317,
+      "shared_modeled_same_sequence": 96139,
+      "shared_single": 147306705,
+      "shared_single_modeled": 43775763,
+      "shared_single_af": 39392625,
+      "shared_single_esm": 1328841,
+      "shared_single_modeled_same_sequence": 20122
+    }
+  },
+  "shared_fungal_splits": 388,
+  "same_families_across_14": {
+    "any_model": {
+      "1": 383,
+      "5": 360,
+      "10": 325,
+      "25": 190,
+      "50": 171,
+      "100": 157
+    },
+    "af_only_analysis": {
+      "1": 204,
+      "5": 192,
+      "10": 186,
+      "25": 177,
+      "50": 169,
+      "100": 156
+    },
+    "esm_only_analysis": {
+      "1": 145,
+      "5": 106,
+      "10": 74,
+      "25": 0,
+      "50": 0,
+      "100": 0
+    },
+    "strict": {
+      "1": 174,
+      "5": 139,
+      "10": 115,
+      "25": 77,
+      "50": 41,
+      "100": 24
+    },
+    "all_sequences_distinct": {
+      "1": 349,
+      "5": 182,
+      "10": 169,
+      "25": 152,
+      "50": 135,
+      "100": 100
+    },
+    "no_modeled_join_lca_flag": {
+      "1": 110,
+      "5": 67,
+      "10": 44,
+      "25": 19,
+      "50": 9,
+      "100": 4
+    }
+  },
+  "gene_tree_input_differences": 0,
+  "rooted_lca": {
+    "status": "complete_conditional_rooted_gene_tree_lca_sensitivity",
+    "families": 15866,
+    "fits": 95196,
+    "nonbinary_families": 2335,
+    "ambiguous_modeled_join_or_root": 1104,
+    "no_modeled_join_duplication_all_six": {
+      "4": 2480,
+      "10": 15,
+      "25": 0,
+      "50": 0,
+      "100": 0,
+      "200": 0
+    },
+    "skipped_missing_root_split": [
+      "concat:profile_profile:ml"
+    ],
+    "views": [
+      "concat:mafft_mafft:ml",
+      "concat:mafft_profile:ml",
+      "concat:profile_mafft:ml"
+    ],
+    "scientific_eligibility": false,
+    "scope": "Fixed OrthoFinder roots and resolutions, LCA mapping to rooted PMSF ML species trees. Discordance can mimic duplication. Missing structural data do not prune the reconciliation trees."
+  },
+  "scientific_eligibility": false,
+  "scope": "Checks of output joins and counts. Only structurally represented taxa, before residue-level QC. Not independent phylogenetic replication, support, rates or acceleration."
+}

@@ -15,6 +15,12 @@ and which phylogenetic, structural and genomic extensions are required.
 
 ## Current checkpoint — 23 December 2026 UTC
 
+The [orthology and structural coverage analysis](docs/ortholog-structure-coverage-20261223.md)
+identified 15,866 candidate families with models in at least four taxa.
+Across the full-panel species trees, 131 fungal branches have at least ten
+families that pass local reconciliation, distinct-sequence and AlphaFold
+availability checks. Structural confidence and rate analyses remain open.
+
 We verified the last 33,545 retried PAE matrices, closing the recovery list
 with zero unresolved failures. Joint PAE and pLDDT screening has started for
 all **2,961,055 predictions**. We also completed 560 tree comparisons across
