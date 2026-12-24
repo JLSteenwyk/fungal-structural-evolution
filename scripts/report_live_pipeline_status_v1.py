@@ -12,6 +12,22 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def matched_edges(root=ROOT):
+    """Only report published receipts and progress markers. Hash checks are separate."""
+    path = root/'results/seagate/structural_comparisons/matched-edges-v1'
+    if not path.is_dir():
+        return None
+    observed = {}
+    for name in ('profiles', 'coverage', 'comparisons', 'screen', 'audit'):
+        receipt = path/(name+'.json')
+        if receipt.is_file():
+            observed[name] = json.loads(receipt.read_text())['summary']
+    return dict(directory=str(path), receipts=observed,
+                profile_blocks=len(list((path/'profiles').glob('*.json'))),
+                comparison_batches=len(list((path/'comparisons').glob('batch-*.json'))),
+                expected_batches=80, scope='Receipt status only. Run scripts/check_matched_edges_v1.py to verify.')
+
+
 def project_storage(root=ROOT):
     """Check distinct filesystems without writing or creating a fallback directory."""
     result = {}
@@ -231,6 +247,7 @@ def main():
         scheduler=dict(returncode=scheduler.returncode, message=(scheduler.stdout + scheduler.stderr).strip()),
         host_memory=memory,
         storage=project_storage(),
+        matched_edges=matched_edges(),
         host_memory_advisory=memory_advisory(memory),
         services=[unit('fungal-pae-final-readback-20261223-v1.service'), qc_service] + [unit(name) for name in (
             'fungal-full-atlas-missing-pae-recovery-20261021-v1.service',

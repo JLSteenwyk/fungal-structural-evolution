@@ -13,17 +13,22 @@ project-level manifests, atlas records and immutable receipts. The
 explains how the comparative structural-genomics precedent informs this project
 and which phylogenetic, structural and genomic extensions are required.
 
-## Current checkpoint — 23 December 2026 UTC
+## Current checkpoint — 24 December 2026 UTC
+
+Use the [Seagate runbook and matched comparison methods](docs/matched-edges-v1.md)
+to locate outputs, resume verified stages and interpret the exploratory screen.
+The [agent handoff](AGENTS.md) describes where new project data belong.
 
 The [orthology and structural coverage analysis](docs/ortholog-structure-coverage-20261223.md)
 identified 15,866 candidate families with models in at least four taxa.
 Across the full-panel species trees, 131 fungal branches have at least ten
 families that pass local reconciliation, distinct-sequence and AlphaFold
-availability checks. Structural confidence and rate analyses remain open.
+availability checks. The matched analysis applies additional site and
+edge checks and reports relative divergence.
 
 We verified the last 33,545 retried PAE matrices, closing the recovery list
-with zero unresolved failures. Joint PAE and pLDDT screening has started for
-all **2,961,055 predictions**. We also completed 560 tree comparisons across
+with zero unresolved failures. Joint PAE and pLDDT summaries passed file
+and profile checks for all **2,961,055 predictions**. We also completed 560 tree comparisons across
 four taxon sets. The [confidence and tree analysis](docs/atlas-confidence-and-tree-sensitivity-20261223.md)
 reports which branches are consistently supported and describes the remaining
 steps for testing sequence and structural change.

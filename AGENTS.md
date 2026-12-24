@@ -1,0 +1,26 @@
+# Working on fungal structural evolution
+
+The project owner selected Seagate for the remainder of the project on
+23 December 2026. Use it for new analysis outputs, large downloads, caches,
+scratch, checkpoints and job logs. Keep versioned code, tests, configuration,
+small summaries and documentation in this repository.
+
+- Work from the repository root. Read [the tracker](docs/project-tracker.md)
+  and [the Seagate runbook](docs/matched-edges-v1.md) before resuming.
+  Run `python3 scripts/seagate_project.py` to validate the device and
+  `python3 scripts/report_live_pipeline_status_v1.py` for live progress.
+- On bizon use `results/seagate/<analysis>/<version>` with an explicit
+  output path. Set temporary directories and tool-specific caches under the
+  same drive. Import `storage()` from `scripts/seagate_project.py` or run the
+  preflight at launch. Do not silently fall back to NVMe when the mount is absent.
+  Older scripts can have hardcoded paths. Check those before new runs.
+- Keep existing input paths, archived links and ongoing jobs intact. The
+  RepeatModeler recovery array and older data remain at their existing locations.
+  Inspect Slurm, user services and host memory before starting more work.
+- Record the exact command, input hashes, software versions, stage disposition,
+  output hashes and restart point. Update the tracker and the relevant runbook.
+  Use a new version for changed analysis definitions. Verify existing receipts
+  and avoid running a duplicate job. Never infer success from a partial file.
+- Keep bulk files out of Git. Stage only intentional files. Preserve unrelated
+  changes, especially the retrieval queue snapshot. Document any missing
+  dependencies and distinguish exploratory estimates from validated findings.

@@ -1,0 +1,201 @@
+{
+  "status": "audited_exploratory_matched_edge_screen",
+  "root": "results/seagate/structural_comparisons/matched-edges-v1",
+  "records": {
+    "profiles": {
+      "sha256": "83d0deae1f8a3ab5eeb038cdc4f0b34cadc2c15bac716b02103c6cff557f68b8",
+      "started": "2026-12-24T04:24:44.971893+00:00",
+      "finished": "2026-12-24T04:28:07.555084+00:00",
+      "command": [
+        "scripts/matched_profiles_v1.py"
+      ],
+      "summary": {
+        "models": 2961055,
+        "cached": 322529,
+        "shards": 1481
+      }
+    },
+    "coverage": {
+      "sha256": "fa16b3bee2cf0ad634780035688380a17bc1072e4eb9a896692d354206387782",
+      "started": "2026-12-24T04:29:16.786479+00:00",
+      "finished": "2026-12-24T04:29:47.992830+00:00",
+      "command": [
+        "scripts/matched_coverage_v1.py"
+      ],
+      "summary": {
+        "representatives": 5815847,
+        "missing": 2796178,
+        "taxa": 526,
+        "both": 722,
+        "panel_proteins": 329098,
+        "panel_links": 329294,
+        "families": 15866
+      }
+    },
+    "comparisons": {
+      "sha256": "b409cfa3d4c9c44655ea1d43881aeccac25094ba7c2c7de4fde14ad739544ba9",
+      "started": "2026-12-24T04:29:57.960802+00:00",
+      "finished": "2026-12-24T04:35:51.405758+00:00",
+      "command": [
+        "scripts/matched_comparisons_v1.py"
+      ],
+      "summary": {
+        "pair": 15866,
+        "primary": 41092,
+        "gap15": 41092,
+        "alternate": 117,
+        "parasail": "1.3.4"
+      }
+    },
+    "screen": {
+      "sha256": "5f0363c8ff2c11a72781ee21595225a3fc08368ea4feebc4584564f03515fa4f",
+      "started": "2026-12-24T04:35:55.722724+00:00",
+      "finished": "2026-12-24T04:36:08.811074+00:00",
+      "command": [
+        "scripts/matched_screen_v1.py"
+      ],
+      "summary": {
+        "family_pairs": 7816,
+        "pair_aa_geometry_rho": 0.7997424373779072,
+        "pair_3di_geometry_rho": 0.8322193024460178,
+        "pair_3di_contact_rho": 0.8930602034687816,
+        "screened": 41092,
+        "measurable": 36517,
+        "eligible": 20653,
+        "eligible_families": 3075,
+        "eligible_branches": 332,
+        "aligned_both": 20615,
+        "gap_rho": 0.9914765427534808,
+        "alternate_tested": 117,
+        "alternate_eligible": 73,
+        "alternate_median_abs_change": 0.0131528355179984,
+        "tested": 127,
+        "flags": 5,
+        "same_direction": 5,
+        "seed": 20261223,
+        "draws": 9999,
+        "minimum_families": 20,
+        "inference": "Exploratory relative contrasts only. Family wild signs conditional on species-tree covariates."
+      }
+    },
+    "audit": {
+      "sha256": "2130fa73bed5265b80268657a8e8ee859833cacff4eef39e4d76fdb151634ba3",
+      "started": "2026-12-24T04:37:46.507099+00:00",
+      "finished": "2026-12-24T04:37:49.807827+00:00",
+      "command": [
+        "scripts/check_matched_edges_v1.py"
+      ],
+      "summary": {
+        "stages": [
+          "profiles",
+          "coverage",
+          "comparisons",
+          "screen"
+        ],
+        "checked_contrasts": 73202,
+        "matched_rows": 19483,
+        "tested": 127,
+        "flags": 5,
+        "scope": "File integrity, census, distance arithmetic, inclusion and residual checks. No independent coordinate refit."
+      }
+    }
+  },
+  "coverage": {
+    "ingroup": {
+      "taxa": 501,
+      "modeled": 2778412,
+      "proteins": 5431687,
+      "below_10pct": 214,
+      "at_least_90pct": 227
+    },
+    "outgroup": {
+      "taxa": 25,
+      "modeled": 241257,
+      "proteins": 384160,
+      "below_10pct": 7,
+      "at_least_90pct": 14
+    }
+  },
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "treeswift": "1.1.45",
+    "biopython": "1.86",
+    "duckdb": "1.5.4",
+    "parasail": "1.3.4"
+  },
+  "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+  "models": [
+    {
+      "model": "primary",
+      "observations": 19483,
+      "families": 1905,
+      "branches": 332,
+      "design_rank": 20,
+      "slope": 0.0807936542709771,
+      "family_se": 0.0037807463303004
+    },
+    {
+      "model": "gap15",
+      "observations": 19570,
+      "families": 1912,
+      "branches": 332,
+      "design_rank": 20,
+      "slope": 0.0809002200649549,
+      "family_se": 0.003803982534116
+    },
+    {
+      "model": "all_af",
+      "observations": 18005,
+      "families": 1894,
+      "branches": 174,
+      "design_rank": 19,
+      "slope": 0.0812129976394317,
+      "family_se": 0.0037780178997506
+    },
+    {
+      "model": "pae",
+      "observations": 14110,
+      "families": 1503,
+      "branches": 316,
+      "design_rank": 20,
+      "slope": 0.0845925821441891,
+      "family_se": 0.0041357249173872
+    },
+    {
+      "model": "observed",
+      "observations": 17785,
+      "families": 1887,
+      "branches": 170,
+      "design_rank": 20,
+      "slope": 0.080516597448598,
+      "family_se": 0.0038108396045541
+    },
+    {
+      "model": "contact",
+      "observations": 19483,
+      "families": 1905,
+      "branches": 332,
+      "design_rank": 20,
+      "slope": 0.10276354675011,
+      "family_se": 0.003526575960215
+    },
+    {
+      "model": "three_di",
+      "observations": 19482,
+      "families": 1905,
+      "branches": 332,
+      "design_rank": 20,
+      "slope": 0.2145484762719198,
+      "family_se": 0.006826308020679
+    }
+  ],
+  "outputs": {
+    "results/seagate/structural_comparisons/matched-edges-v1/fitted.tsv": "dc520da3950beec9fc1decb5496a9622942b547d88f8da19887a37478ce7a97d",
+    "results/seagate/structural_comparisons/matched-edges-v1/branches.tsv": "89f4818d9b59e82b2a31514a8d4ca90d5da63ae68ef30d6f519bf39221157f1e",
+    "results/seagate/structural_comparisons/matched-edges-v1/cost_of_filters.tsv": "ea2e74eccf921a2e80e5441ee75a53bfd9568e562e91cb3eb801cab4da6fc5fc",
+    "results/seagate/structural_comparisons/matched-edges-v1/models.tsv": "1eb270ae8c0e8ed4eaf11f53cd22e7ba9585636a53d15008f76f6dfe589cb32f"
+  },
+  "scope": "Relative predicted structural divergence conditional on sampling and alignment. No dated rates."
+}
