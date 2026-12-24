@@ -10,6 +10,9 @@ small summaries and documentation in this repository.
   The [candidate validation](docs/branch-validation-v1.md) supersedes
   interpretation of the initial five flags. Use its corrected tip batch
   directory and keep the original panel and expanded panels separate.
+  For new structures use the [coverage plan](docs/coverage-plan-v1.md)
+  and its checked `plan.tsv`. Six AFDB downloads are already staged on
+  Seagate outside the frozen atlas. Verify the receipts before resuming.
   Run `python3 scripts/seagate_project.py` to validate the device and
   `python3 scripts/report_live_pipeline_status_v1.py` for live progress.
 - On bizon use `results/seagate/<analysis>/<version>` with an explicit

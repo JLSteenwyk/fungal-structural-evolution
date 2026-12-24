@@ -1,0 +1,356 @@
+{
+  "scope": "Single-addition planning before structural QC. Frozen atlas unchanged.",
+  "root": "results/seagate/structural_comparisons/coverage-plan-v1",
+  "atlas": {
+    "taxa": 526,
+    "representative_proteins": 5815847,
+    "proteins_with_any_model": 3019669,
+    "model_counts": {
+      "AFDB": 2935733,
+      "ESMFold": 25322
+    }
+  },
+  "receipts": {
+    "inventory": {
+      "receipt_sha256": "30a49eeff143d126e68768ae7be0c7703e0ce54ad5a535191acab10c7bc0c3fc",
+      "command": [
+        "scripts/coverage_inventory_v1.py"
+      ],
+      "started": "2026-12-24T05:25:32.536142+00:00",
+      "finished": "2026-12-24T05:27:44.401945+00:00",
+      "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+      "summary": {
+        "timings": 25322,
+        "missing": 2796178,
+        "unique": 2753228,
+        "source_taxa": 526,
+        "comma_only_lines": {
+          "F1708541": 5291
+        },
+        "uniprot_release": [
+          "2026_03"
+        ],
+        "uniprot_digests": 444151,
+        "afdb_crossrefs": 4331
+      }
+    },
+    "budget": {
+      "receipt_sha256": "bd0123e728d6cf603451a4490cf652d641b4fb0c349978d5134a09cbe6d9d718",
+      "command": [
+        "scripts/coverage_budget_v1.py"
+      ],
+      "started": "2026-12-24T05:28:29.859829+00:00",
+      "finished": "2026-12-24T05:28:46.577540+00:00",
+      "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+      "summary": {
+        "by_scope": {
+          "in_range": {
+            "distinct": 2404622,
+            "links": 2442776
+          },
+          "long": {
+            "distinct": 279421,
+            "links": 282472
+          },
+          "noncanonical": {
+            "distinct": 16920,
+            "links": 16939
+          },
+          "short": {
+            "distinct": 52265,
+            "links": 53991
+          }
+        },
+        "all_in_range": {
+          "distinct": 2404622,
+          "gpu_hours": {
+            "fast": 10225.5704,
+            "median": 11498.6141,
+            "slow": 16307.9924
+          },
+          "GiB": 2663.40279
+        },
+        "in_range_with_xref": {
+          "distinct": 4070,
+          "gpu_hours": {
+            "fast": 19.7062,
+            "median": 22.1133,
+            "slow": 31.7394
+          },
+          "GiB": 4.97565
+        },
+        "software": {
+          "pandas": "2.3.3",
+          "numpy": "2.2.6",
+          "treeswift": "1.1.45",
+          "biopython": "1.86"
+        }
+      }
+    },
+    "opportunities": {
+      "receipt_sha256": "4e2c21bd1571febed4f488b5dd63b5312bfb62add69f3be487bba5383a8e7ab8",
+      "command": [
+        "scripts/coverage_opportunities_v1.py"
+      ],
+      "started": "2026-12-24T05:27:21.488773+00:00",
+      "finished": "2026-12-24T05:30:30.143349+00:00",
+      "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+      "summary": {
+        "families": 21149,
+        "too_small": 1850,
+        "baseline": 41092,
+        "counterfactual_rows": 4301478,
+        "views": 14
+      }
+    },
+    "rank": {
+      "receipt_sha256": "d8cfda7dafac41bcd768155725b67f96d697a3853c9871b5b01c12601b83ca1f",
+      "command": [
+        "scripts/coverage_rank_v1.py"
+      ],
+      "started": "2026-12-24T05:30:33.270446+00:00",
+      "finished": "2026-12-24T05:31:31.372878+00:00",
+      "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+      "summary": {
+        "alternatives": 30419,
+        "unique": 30282,
+        "outside_range": 2332,
+        "guide_tree_hash_pairs": 21149,
+        "panels": {
+          "priority": {
+            "families": 2055,
+            "taxa": 47,
+            "new_edges": 2455,
+            "fourth": 0,
+            "fifth": 11,
+            "anchored": 1542,
+            "accession": 289,
+            "xref": 6,
+            "distinct": 2055,
+            "gpu_hours": {
+              "fast": 8.5237,
+              "median": 9.5904,
+              "slow": 13.5011
+            },
+            "GiB": 2.22991,
+            "near_helped": 35,
+            "could_cross": 30
+          },
+          "repeat": {
+            "families": 3826,
+            "taxa": 163,
+            "new_edges": 4468,
+            "fourth": 0,
+            "fifth": 75,
+            "anchored": 2341,
+            "accession": 763,
+            "xref": 17,
+            "distinct": 3826,
+            "gpu_hours": {
+              "fast": 16.9881,
+              "median": 19.0772,
+              "slow": 26.7661
+            },
+            "GiB": 4.33464
+          },
+          "broad": {
+            "families": 5897,
+            "taxa": 200,
+            "new_edges": 6539,
+            "fourth": 478,
+            "fifth": 458,
+            "anchored": 2341,
+            "accession": 1119,
+            "xref": 22,
+            "distinct": 5897,
+            "gpu_hours": {
+              "fast": 24.3224,
+              "median": 27.3732,
+              "slow": 38.5312
+            },
+            "GiB": 6.36942
+          }
+        }
+      }
+    },
+    "accessions": {
+      "receipt_sha256": "599541c4124f31ef251acde4c39ff927afb9d04ad793ff3043d66b4b590f73d5",
+      "command": [
+        "scripts/coverage_accessions_v1.py"
+      ],
+      "started": "2026-12-24T05:32:01.254557+00:00",
+      "finished": "2026-12-24T05:33:02.284779+00:00",
+      "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+      "summary": {
+        "all_refs": {
+          "error": 3630,
+          "unseen": 440337,
+          "no_exact_full_length_model": 184
+        },
+        "xref": {
+          "error": 3630,
+          "unseen": 502,
+          "no_exact_full_length_model": 199
+        },
+        "priority": {
+          "error": 6,
+          "unseen": 283
+        },
+        "priority_xref": {
+          "error": 6
+        }
+      }
+    },
+    "readback": {
+      "receipt_sha256": "0f95dea424fc46c43631db98298f4aa996cb28676cd11b9778a0b2d408fe85cb",
+      "command": [
+        "scripts/coverage_readback_v1.py"
+      ],
+      "started": "2026-12-24T05:32:36.532032+00:00",
+      "finished": "2026-12-24T05:33:36.708280+00:00",
+      "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+      "summary": {
+        "panels": {
+          "1": {
+            "families": 2055,
+            "taxa": 47,
+            "new_edges": 2455,
+            "fourth": 0,
+            "fifth": 11,
+            "accession": 289,
+            "xref": 6,
+            "distinct": 2055,
+            "gpu_hours": {
+              "fast": 8.5237,
+              "median": 9.5904,
+              "slow": 13.5011
+            },
+            "GiB": 2.22991
+          },
+          "2": {
+            "families": 3826,
+            "taxa": 163,
+            "new_edges": 4468,
+            "fourth": 0,
+            "fifth": 75,
+            "accession": 763,
+            "xref": 17,
+            "distinct": 3826,
+            "gpu_hours": {
+              "fast": 16.9881,
+              "median": 19.0772,
+              "slow": 26.7661
+            },
+            "GiB": 4.33464
+          },
+          "3": {
+            "families": 5897,
+            "taxa": 200,
+            "new_edges": 6539,
+            "fourth": 478,
+            "fifth": 458,
+            "accession": 1119,
+            "xref": 22,
+            "distinct": 5897,
+            "gpu_hours": {
+              "fast": 24.3224,
+              "median": 27.3732,
+              "slow": 38.5312
+            },
+            "GiB": 6.36942
+          }
+        },
+        "quartets": 32240,
+        "near_helped": 35,
+        "could_cross": 30,
+        "near_cross": 28
+      }
+    },
+    "lookup": {
+      "receipt_sha256": "a7552568961ca955123d81120ff2b9eac6ac5e6bdbbd413f145cfcded402e855",
+      "command": [
+        "scripts/coverage_lookup_v1.py"
+      ],
+      "started": "2026-12-24T05:33:56.144032+00:00",
+      "finished": "2026-12-24T05:35:27.937253+00:00",
+      "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+      "summary": {
+        "accessions": 289,
+        "queries": 289,
+        "status": {
+          "http404": 283,
+          "exact_metadata": 6
+        },
+        "codes": {
+          "404": 283,
+          "200": 6
+        },
+        "matched": 6,
+        "crossref_matched": 6,
+        "requests_version": "2.32.5"
+      }
+    },
+    "verify": {
+      "receipt_sha256": "d84fcf91ab1ec214dce26c5a1c352248957e7e1e2334db8f56f39c8eb4a87446",
+      "command": [
+        "scripts/coverage_verify_v1.py"
+      ],
+      "started": "2026-12-24T05:35:28.933458+00:00",
+      "finished": "2026-12-24T05:35:43.289444+00:00",
+      "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+      "summary": {
+        "verified": 6,
+        "attempted": 6,
+        "bytes": 7740773,
+        "remaining": {
+          "1": {
+            "distinct": 2049,
+            "gpu_hours": {
+              "fast": 8.4827,
+              "median": 9.5449,
+              "slow": 13.4432
+            },
+            "GiB": 2.221
+          },
+          "2": {
+            "distinct": 3820,
+            "gpu_hours": {
+              "fast": 16.9472,
+              "median": 19.0316,
+              "slow": 26.7082
+            },
+            "GiB": 4.32573
+          },
+          "3": {
+            "distinct": 5891,
+            "gpu_hours": {
+              "fast": 24.2814,
+              "median": 27.3277,
+              "slow": 38.4733
+            },
+            "GiB": 6.36051
+          }
+        }
+      }
+    }
+  },
+  "outputs": {
+    "results/seagate/structural_comparisons/coverage-plan-v1/plan.tsv": "f520425776c4994c56d9cc8b9be995fcbcebb521ddcfae5cb34e986a42ea6f70",
+    "results/seagate/structural_comparisons/coverage-plan-v1/models/AF-U1GI44-F1-v6.cif": "a394c6703e618b5631ed1be4d89a0f8768841b11d65108335b3f4a5b738acdd7",
+    "results/seagate/structural_comparisons/coverage-plan-v1/models/AF-U1GI44-F1-v6.pae.json": "86e40a6bca1e2b217a8fd7170a656beac49f94f76d830a7573c8490e67457bd6",
+    "results/seagate/structural_comparisons/coverage-plan-v1/models/AF-U1GN41-F1-v6.cif": "eeabdd7c52315dc96b304908fdce8dce9f4f6a7f70e694d1e12d1767e714a8fa",
+    "results/seagate/structural_comparisons/coverage-plan-v1/models/AF-U1GN41-F1-v6.pae.json": "ce676455e386126be6ef98b7d472ac5d1c84fc04147d09f5892d6e94cabff70e",
+    "results/seagate/structural_comparisons/coverage-plan-v1/models/AF-U1GPS2-F1-v6.cif": "f98c688df90be937e16561a021d44fbd6742f27a70fd8351036c8f18a297be21",
+    "results/seagate/structural_comparisons/coverage-plan-v1/models/AF-U1GPS2-F1-v6.pae.json": "76731c36ca9a77cda734886a7b9e3af0895ee609717225ad22fdc5197b9d8f7b",
+    "results/seagate/structural_comparisons/coverage-plan-v1/models/AF-U1GQN6-F1-v6.cif": "725849211b82afc238c217a57f5ac0bc17a23a3c60ecedf157dc72bd41b8cc8a",
+    "results/seagate/structural_comparisons/coverage-plan-v1/models/AF-U1GQN6-F1-v6.pae.json": "9cf144c6fc50a90248d0b7975a8004b06bcaba4f153215b8f3e91d6c9c814146",
+    "results/seagate/structural_comparisons/coverage-plan-v1/models/AF-U1HTX8-F1-v6.cif": "f40e3aad3fb35bc2c16094b8b19d948174631416d4e1deda5c47e9ffcd338e10",
+    "results/seagate/structural_comparisons/coverage-plan-v1/models/AF-U1HTX8-F1-v6.pae.json": "4e7c78e933ebd54df39aab241bebdaf7062e6caf23e0993b8aa38c5547e7afd0",
+    "results/seagate/structural_comparisons/coverage-plan-v1/models/AF-U1HWS2-F1-v6.cif": "af701b3e47904ee11e8694d5f1edf023d9e8cd4e060f18f3ef848481f18aded7",
+    "results/seagate/structural_comparisons/coverage-plan-v1/models/AF-U1HWS2-F1-v6.pae.json": "e6a1767a1f79cfee3bad5fc3c67b06f5ea4ed8e59c252dffcdd00c0c8c6c48cb"
+  },
+  "near": {
+    "branches": 51,
+    "potential_added": 2374
+  }
+}

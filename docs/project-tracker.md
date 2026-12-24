@@ -7,6 +7,15 @@ None of the eight evolutionary aims is complete.
 For new analysis outputs use Seagate. The [storage and analysis runbook](matched-edges-v1.md)
 records input locations, restart commands and stage-level verification.
 
+### Additional structural coverage
+
+The December 24 [coverage plan](coverage-plan-v1.md) identifies 2,055
+priority sequences across 47 taxa. Six exact AlphaFold DB models and
+their PAE matrices are verified on Seagate. The other 2,049 would need
+about 9.5 GPU hours if predicted locally. No new GPU work was scheduled.
+Use `plan.tsv` and the [verified run record](../metadata/coverage_plan_v1.json)
+to resume. The branch gains are projections before structural QC.
+
 ### Current interpretation after validation
 
 The [validation run](branch-validation-v1.md) reproduces the initial screen,
