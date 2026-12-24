@@ -1,0 +1,386 @@
+{
+  "scope": "Sensitivity checks on five exploratory contrasts with predicted structures. Not dated rates.",
+  "root": "results/seagate/structural_comparisons/branch-validation-v1",
+  "receipts": {
+    "census": {
+      "receipt_sha256": "acb523a419c2501cbf1f7a1674f7adb9fe34199ebfb29158b797fa9723a4f85c",
+      "summary": {
+        "modeled_core_at_least": {
+          "2": 32980,
+          "3": 22999,
+          "4": 15866,
+          "10": 5165,
+          "50": 1430
+        },
+        "inputs": 658183,
+        "reference_models": 68,
+        "matched_panel_representatives": 11,
+        "complete_experimental_quartets": 0
+      },
+      "command": [
+        "scripts/branch_census_v1.py"
+      ],
+      "started": "2026-12-24T04:57:24.031670+00:00",
+      "finished": "2026-12-24T04:57:36.317762+00:00"
+    },
+    "tips": {
+      "receipt_sha256": "ff77f5a208262b800431aaa00b62603104a936ab2b5d153b16a22ff569898fe6",
+      "summary": {
+        "rows": 41092,
+        "families": 6986
+      },
+      "command": [
+        "scripts/branch_alternate_tips_v1.py"
+      ],
+      "started": "2026-12-24T04:56:43.220278+00:00",
+      "finished": "2026-12-24T05:00:04.990968+00:00"
+    },
+    "trees": {
+      "receipt_sha256": "ccceef402f311874128999f06b0cb7849fb6301a7b04acf80be10908e5aa8a6d",
+      "summary": {
+        "resolved": 41092,
+        "retained": 40524,
+        "views": 88
+      },
+      "command": [
+        "scripts/branch_tree_checks_v1.py"
+      ],
+      "started": "2026-12-24T04:55:37.239817+00:00",
+      "finished": "2026-12-24T04:57:32.616479+00:00"
+    },
+    "root-audit": {
+      "receipt_sha256": "f2cb574991b2da4d97e0a43a8f69c2f26db99788ddc1290428d8b55ec6ee5ed6",
+      "summary": {
+        "trees": 13972,
+        "unrooted_edges": {
+          "profile": 1605800,
+          "mafft": 1605800
+        }
+      },
+      "command": [
+        "scripts/branch_root_audit_v1.py"
+      ],
+      "started": "2026-12-24T05:01:06.385160+00:00",
+      "finished": "2026-12-24T05:02:31.854911+00:00"
+    },
+    "validation": {
+      "receipt_sha256": "38a2db01476f743ee717818098aae1e54399b1e3b9b892de26dead26cd3ca902",
+      "summary": {
+        "changed": 40433,
+        "extra": 666,
+        "added_eligible_families": 81,
+        "extra_fit_families": 56,
+        "fit_rows": 20124,
+        "shared_changed_matches": 19558,
+        "tested_extended": 127
+      },
+      "command": [
+        "scripts/branch_validation_fits_v1.py"
+      ],
+      "started": "2026-12-24T05:00:10.061998+00:00",
+      "finished": "2026-12-24T05:00:24.283091+00:00"
+    },
+    "pooled": {
+      "receipt_sha256": "aa4389430257f4d4cdaeb16ead72ca578a223c7a80056aeb1d1a3f40037b08af",
+      "summary": {
+        "observations": 21319,
+        "families": 3156,
+        "single_edge": 1195,
+        "within_families": 1961,
+        "within_slope": 0.0843924232347936,
+        "tested_within": 127,
+        "tested_inclusive": 129,
+        "inclusive_within_slope": 0.08476882236823544
+      },
+      "command": [
+        "scripts/branch_pooled_tips_v1.py"
+      ],
+      "started": "2026-12-24T05:01:44.708566+00:00",
+      "finished": "2026-12-24T05:01:51.867417+00:00"
+    },
+    "small": {
+      "receipt_sha256": "9fa6fc5fc2e1b4c6dd23fbd4b7f5373b1a74dc8e4a421a37ec9aa31d22529702",
+      "summary": {
+        "families": 17114,
+        "pairs": 31380,
+        "passing_pairs": 10279,
+        "families_any": 6071,
+        "passing_fixed": 5366,
+        "fixed_spearman": 0.8073521154097105
+      },
+      "command": [
+        "scripts/branch_small_families_v1.py"
+      ],
+      "started": "2026-12-24T04:58:32.776429+00:00",
+      "finished": "2026-12-24T05:01:05.096558+00:00"
+    },
+    "masks": {
+      "receipt_sha256": "3dc2904e15208a888a141796844572d32db6925dad70d0d77b925282ec728cb3",
+      "summary": {
+        "rows": 20653,
+        "models": 58571,
+        "domain_models": 17743
+      },
+      "command": [
+        "scripts/branch_local_masks_v1.py"
+      ],
+      "started": "2026-12-24T04:54:23.134568+00:00",
+      "finished": "2026-12-24T05:10:09.114612+00:00"
+    },
+    "mask-fits": {
+      "receipt_sha256": "7149d8b29b5c9ae8070de407d05bfc77d35508eca657eed4a8a5725d7c8e4643",
+      "summary": {
+        "eligible": 20653,
+        "local": 20653,
+        "domain": 4906,
+        "pairs": 110279532,
+        "reliable": 109637502,
+        "within_domain": 14289197
+      },
+      "command": [
+        "scripts/branch_mask_fits_v1.py"
+      ],
+      "started": "2026-12-24T05:10:12.037099+00:00",
+      "finished": "2026-12-24T05:10:16.126081+00:00"
+    }
+  },
+  "versions": {
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "numpy": "2.2.6",
+    "treeswift": "1.1.45",
+    "parasail": "1.3.4"
+  },
+  "candidate_counts": {
+    "baseline_p_maxT": {
+      "tested": 5,
+      "passed": 5
+    },
+    "midpoint_p_maxT": {
+      "tested": 5,
+      "passed": 5
+    },
+    "support95_p_maxT": {
+      "tested": 5,
+      "passed": 1
+    },
+    "second_tip_p_maxT": {
+      "tested": 5,
+      "passed": 1
+    },
+    "changed_only_p_maxT": {
+      "tested": 5,
+      "passed": 1
+    },
+    "paired_original_p_maxT": {
+      "tested": 5,
+      "passed": 3
+    },
+    "paired_second_p_maxT": {
+      "tested": 5,
+      "passed": 0
+    },
+    "fallback_p_maxT": {
+      "tested": 5,
+      "passed": 5
+    },
+    "stress_0pct": {
+      "tested": 5,
+      "passed": 5
+    },
+    "stress_1pct": {
+      "tested": 5,
+      "passed": 0
+    },
+    "stress_5pct": {
+      "tested": 5,
+      "passed": 0
+    },
+    "local_p_maxT": {
+      "tested": 5,
+      "passed": 5
+    },
+    "domain_p_maxT": {
+      "tested": 3,
+      "passed": 1
+    },
+    "local_matched_original_p_maxT": {
+      "tested": 5,
+      "passed": 5
+    },
+    "domain_matched_original_p_maxT": {
+      "tested": 3,
+      "passed": 0
+    },
+    "p_maxT_within": {
+      "tested": 5,
+      "passed": 3
+    },
+    "p_maxT_between_included": {
+      "tested": 5,
+      "passed": 4
+    }
+  },
+  "files": {
+    "attrition.tsv": "e35e7846488a8c1ca4c3f0ccb5480da639459bdc8b9fc14e02e928b69514efd0",
+    "candidates.tsv": "a065ebac0283716fc278c047998489cb2cab3afa77470971dde8114b983167d8"
+  },
+  "models": [
+    {
+      "observations": 19483,
+      "families": 1905,
+      "branches": 332,
+      "design_rank": 20,
+      "slope": 0.0807936542709771,
+      "family_se": 0.0037807463303004,
+      "method": "baseline",
+      "eligible": 20653,
+      "eligible_families": 3075,
+      "tested": 127,
+      "flags": 5
+    },
+    {
+      "observations": 19411,
+      "families": 1882,
+      "branches": 332,
+      "design_rank": 20,
+      "slope": 0.0808471384030261,
+      "family_se": 0.0037887470903115,
+      "method": "midpoint",
+      "eligible": 20567,
+      "eligible_families": 3038,
+      "tested": 127,
+      "flags": 5
+    },
+    {
+      "observations": 14846,
+      "families": 1702,
+      "branches": 167,
+      "design_rank": 20,
+      "slope": 0.080259390863653,
+      "family_se": 0.0040710151100465,
+      "method": "support95",
+      "eligible": 15986,
+      "eligible_families": 2842,
+      "tested": 113,
+      "flags": 2
+    },
+    {
+      "observations": 19227,
+      "families": 1868,
+      "branches": 332,
+      "design_rank": 20,
+      "slope": 0.0823519838077049,
+      "family_se": 0.003981311724799,
+      "method": "second_tip",
+      "eligible": 20292,
+      "eligible_families": 2933,
+      "tested": 125,
+      "flags": 3
+    },
+    {
+      "observations": 19227,
+      "families": 1868,
+      "branches": 332,
+      "design_rank": 20,
+      "slope": 0.0823519838077056,
+      "family_se": 0.0039813117247989,
+      "method": "changed_only",
+      "eligible": 20224,
+      "eligible_families": 2865,
+      "tested": 125,
+      "flags": 3
+    },
+    {
+      "observations": 18600,
+      "families": 1812,
+      "branches": 332,
+      "design_rank": 20,
+      "slope": 0.0793248962980447,
+      "family_se": 0.0037813425459314,
+      "method": "paired_original",
+      "eligible": 19558,
+      "eligible_families": 2770,
+      "tested": 124,
+      "flags": 4
+    },
+    {
+      "observations": 18600,
+      "families": 1812,
+      "branches": 332,
+      "design_rank": 20,
+      "slope": 0.0811582550931627,
+      "family_se": 0.0038594772414324,
+      "method": "paired_second",
+      "eligible": 19558,
+      "eligible_families": 2770,
+      "tested": 124,
+      "flags": 3
+    },
+    {
+      "observations": 20124,
+      "families": 1961,
+      "branches": 332,
+      "design_rank": 20,
+      "slope": 0.0813712921389918,
+      "family_se": 0.0037768343512105,
+      "method": "fallback",
+      "eligible": 21319,
+      "eligible_families": 3156,
+      "tested": 127,
+      "flags": 5
+    },
+    {
+      "observations": 19483,
+      "families": 1905,
+      "branches": 332,
+      "design_rank": 20,
+      "slope": 0.0807936542709771,
+      "family_se": 0.0037807463303004,
+      "method": "local_matched_original",
+      "eligible": 20653,
+      "eligible_families": 3075,
+      "tested": 127,
+      "flags": 5
+    },
+    {
+      "observations": 19483,
+      "families": 1905,
+      "branches": 332,
+      "design_rank": 20,
+      "slope": 0.077522033445796,
+      "family_se": 0.0033220249103256,
+      "method": "local",
+      "eligible": 20653,
+      "eligible_families": 3075,
+      "tested": 127,
+      "flags": 5
+    },
+    {
+      "observations": 4642,
+      "families": 500,
+      "branches": 167,
+      "design_rank": 19,
+      "slope": 0.0865637507850121,
+      "family_se": 0.0082481613753463,
+      "method": "domain_matched_original",
+      "eligible": 4906,
+      "eligible_families": 764,
+      "tested": 70,
+      "flags": 0
+    },
+    {
+      "observations": 4642,
+      "families": 500,
+      "branches": 167,
+      "design_rank": 19,
+      "slope": 0.0684676164473026,
+      "family_se": 0.006032713746383,
+      "method": "domain",
+      "eligible": 4906,
+      "eligible_families": 764,
+      "tested": 70,
+      "flags": 1
+    }
+  ]
+}

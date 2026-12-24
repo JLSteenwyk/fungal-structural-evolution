@@ -7,6 +7,9 @@ small summaries and documentation in this repository.
 
 - Work from the repository root. Read [the tracker](docs/project-tracker.md)
   and [the Seagate runbook](docs/matched-edges-v1.md) before resuming.
+  The [candidate validation](docs/branch-validation-v1.md) supersedes
+  interpretation of the initial five flags. Use its corrected tip batch
+  directory and keep the original panel and expanded panels separate.
   Run `python3 scripts/seagate_project.py` to validate the device and
   `python3 scripts/report_live_pipeline_status_v1.py` for live progress.
 - On bizon use `results/seagate/<analysis>/<version>` with an explicit

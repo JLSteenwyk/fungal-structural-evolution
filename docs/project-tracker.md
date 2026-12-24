@@ -7,6 +7,21 @@ None of the eight evolutionary aims is complete.
 For new analysis outputs use Seagate. The [storage and analysis runbook](matched-edges-v1.md)
 records input locations, restart commands and stage-level verification.
 
+### Current interpretation after validation
+
+The [validation run](branch-validation-v1.md) reproduces the initial screen,
+then changes gene rooting, quartet tips and shared ancestry assumptions.
+Only one of the original five passed with second-choice tips and none passed
+the matched second-choice comparison or the hypothetical 1% shared-variance
+stress test. No candidate has independent experimental replication in the
+current reference set. Treat placement of the five branches and evidence
+for excess change as separate questions. The expanded within-family panel
+uses 1,961 families. A separate sensitivity uses 3,156 families with a
+between-family component. The 17,114 smaller families belong only to the
+pairwise extension.
+
+### Initial discovery screen
+
 The December 24 UTC [matched screen](../metadata/matched_edges_v1.json)
 passed the file and arithmetic audit. It retained 19,483 family–branch
 observations across 332 fungal splits. Of the 127 branches with sufficient

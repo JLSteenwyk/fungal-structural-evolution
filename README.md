@@ -19,6 +19,13 @@ Use the [Seagate runbook and matched comparison methods](docs/matched-edges-v1.m
 to locate outputs, resume verified stages and interpret the exploratory screen.
 The [agent handoff](AGENTS.md) describes where new project data belong.
 
+The [validation and expanded coverage analysis](docs/branch-validation-v1.md)
+adds pairwise measurements for 17,114 smaller families and increases the
+within-family branch analysis from 1,905 to 1,961 families. The relationship
+between sequence and predicted structure is reproducible across these
+panels. The five original branch signals depend on which representatives
+are compared and on assumptions about residual phylogenetic dependence.
+
 The [orthology and structural coverage analysis](docs/ortholog-structure-coverage-20261223.md)
 identified 15,866 candidate families with models in at least four taxa.
 Across the full-panel species trees, 131 fungal branches have at least ten

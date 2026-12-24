@@ -28,6 +28,22 @@ def matched_edges(root=ROOT):
                 expected_batches=80, scope='Receipt status only. Run scripts/check_matched_edges_v1.py to verify.')
 
 
+def branch_validation(root=ROOT):
+    """Show only the corrected tip replay and completed mask receipts."""
+    path = root/'results/seagate/structural_comparisons/branch-validation-v1'
+    if not path.is_dir():
+        return None
+    stages = ('census','tips','trees','root-audit','validation','pooled','small','masks','mask-fits','final')
+    return dict(directory=str(path),
+                receipts={s:json.loads((path/(s+'.json')).read_text())['summary']
+                          for s in stages if (path/(s+'.json')).is_file()},
+                tip_batches=len(list((path/'tips-replay').glob('choices-*.json'))),
+                expected_tip_batches=64,
+                mask_batches=len(list((path/'masks').glob('pairs-*.json'))),
+                expected_mask_batches=80,
+                scope='Receipt status only. See docs/branch-validation-v1.md for restart and checks.')
+
+
 def project_storage(root=ROOT):
     """Check distinct filesystems without writing or creating a fallback directory."""
     result = {}
@@ -248,6 +264,7 @@ def main():
         host_memory=memory,
         storage=project_storage(),
         matched_edges=matched_edges(),
+        branch_validation=branch_validation(),
         host_memory_advisory=memory_advisory(memory),
         services=[unit('fungal-pae-final-readback-20261223-v1.service'), qc_service] + [unit(name) for name in (
             'fungal-full-atlas-missing-pae-recovery-20261021-v1.service',
